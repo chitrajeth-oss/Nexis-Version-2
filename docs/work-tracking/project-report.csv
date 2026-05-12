@@ -1,0 +1,10 @@
+Kind,Item,Status,Progress
+Project,Nexis,In progress,30
+Epic,Workspace OS,In progress,55
+Feature,Rules & reports,In progress,90
+Story,Always-on agent behavior,Done,100
+Story,Work-tracking artifacts,Done,100
+Task,Author workspace-os.mdc,Done,100
+Task,Add README and tracker.md,Done,100
+Task,Seed project-report CSV and HTML,Done,100
+Task,Confirm Project/Epic names for product backlog,Not started,0

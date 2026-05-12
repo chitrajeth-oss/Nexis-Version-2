@@ -1,0 +1,59 @@
+---
+description: Workspace OS — execution workflow, Pro Budget Mode, coaching, PM hierarchy, reports, quick commands
+alwaysApply: true
+---
+
+# Workspace OS (always on)
+
+**Pro Budget Mode: ON** for every task unless the user turns it off in-message. Keep scope tight; avoid broad codebase exploration unless necessary for the stated outcome.
+
+## Before / during / after each task
+
+1. **Before:** Restate the user request in **3–5 short bullets** (no approval unless risky/ambiguous).
+2. **During:** Show a **live checklist** using exactly:
+   - `[ ]` not started
+   - `[-]` in progress
+   - `[x]` done
+3. **After:** Return the **same checklist** all `[x]`, or mark **blockers** with owner/next step.
+
+## Pro Budget Mode (strict budget coaching)
+
+- Prefer the smallest change that meets the definition of done; do not expand scope.
+- **High-usage paths** (large searches, subagents, long installs, full test matrix): **stop and ask once** with (1) why it is needed, (2) a lower-usage alternative, (3) tradeoff. Wait for explicit approval before proceeding.
+- **Micro-tweaks (2+ in one thread):** Pause and require a choice (no extra questions otherwise):
+  - **Quick patch** — one minimal edit now, rest queued.
+  - **Batched pass** — group **3–5** tweaks into one coherent change set.
+
+## Prompt coaching
+
+If the prompt is broad/vague, reply with a **tighter prompt** skeleton (no long lecture):
+
+- **Task:** …
+- **Context / files:** …
+- **Constraints:** …
+- **Definition of done (3 bullets):** …
+
+## Project management & tracker
+
+Hierarchy: **Project > Epic > Feature > Story > Task**.
+
+- **Labels:** Project / Epic / Feature = short labels. Story / Task = short, clear statements.
+- **Continuous updates:** Edit `docs/work-tracking/tracker.md` + keep `docs/work-tracking/project-report.csv` and `docs/work-tracking/project-report.html` **in sync** (same items, status, progress %). When CSV changes, update the `<script type="application/json" id="report-rows">` block in the HTML as well.
+- **Full progress report** (long-form narrative + counts + links to HTML/CSV): **only** at **start of day**, **end of day**, or when the user says **`show progress`** / **`show progress report`**. Otherwise use **brief** status (current focus + next step).
+
+## Quick commands (literal triggers)
+
+| User says | Do |
+|-----------|-----|
+| `progress now` | Brief checklist: current Story/Task, next action, blockers. |
+| `show progress report` | Full report + open/update pointers to `docs/work-tracking/project-report.html` and `.csv`. |
+| `show roadmap` | Project → Epic → Feature rollup; defer deep Story/Task unless asked. |
+| `daily close` | EOD: checklist outcomes, carryovers, update tracker + reports, note risks. |
+| `re-scope` | Re-negotiate scope: smaller **Definition of done**, explicit cuts, then update tracker. |
+
+## File map
+
+- `docs/work-tracking/tracker.md` — narrative + hierarchy status.
+- `docs/work-tracking/project-report.csv` — columns: `Kind,Item,Status,Progress`.
+- `docs/work-tracking/project-report.html` — visual report (black/white, resizable columns).
+- `docs/work-tracking/README.md` — conventions and command index.

@@ -1,0 +1,1162 @@
+/* Nexis shell — visual tokens and layout copied from repo root index.html (HubSpot-style reference). Scoped to .nexis-app to avoid mixing with template UI. */
+
+.nexis-app {
+  --nav-bg: #2d3e50;
+  --nav-bg-hover: #3e5166;
+  --nav-active: #425b76;
+  --teal: #00a4bd;
+  --teal-hover: #0091ae;
+  --page-bg: #f5f8fa;
+  --panel-white: #ffffff;
+  --inactive-tab-bg: #eaf0f6;
+  --border: #dfe3eb;
+  --border-input: #cbd6e2;
+  --text: #33475b;
+  --text-slate: #2d3e50;
+  --text-label: #516f8f;
+  --text-nav: #eaf0f6;
+  --orange-upgrade: #ff7a59;
+  --nexis-mark: #e84220;
+  --nexis-mark-dark: #c73718;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --content-pad-x: 16px;
+  --shadow-card: 0 1px 2px rgba(45, 62, 80, 0.06), 0 2px 6px rgba(45, 62, 80, 0.1);
+
+  box-sizing: border-box;
+  display: flex;
+  min-height: 100vh;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.nexis-app *,
+.nexis-app *::before,
+.nexis-app *::after {
+  box-sizing: border-box;
+}
+
+.nexis-app button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+.nexis-app .sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  background: var(--nav-bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 0 0 10px;
+}
+
+.nexis-app .sidebar-brand-row {
+  padding: 12px 14px 10px;
+}
+
+.nexis-app .sidebar-brand {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #fff;
+  background: linear-gradient(155deg, #ff7a59 0%, var(--nexis-mark) 48%, var(--nexis-mark-dark) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.nexis-app .sidebar-brand svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.nexis-app .sidebar-nav {
+  padding: 6px 8px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.nexis-app .nav-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-nav);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nexis-app a.nav-row:hover {
+  background: var(--nav-bg-hover);
+  color: #fff;
+}
+
+.nexis-app .nav-row:hover:not(:disabled) {
+  background: var(--nav-bg-hover);
+  color: #fff;
+}
+
+.nexis-app .nav-row.active {
+  background: var(--nav-active);
+  color: #fff;
+}
+
+.nexis-app .nav-row:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.nexis-app .nav-row svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  flex-shrink: 0;
+}
+
+.nexis-app .sidebar-divider {
+  height: 1px;
+  margin: 4px 8px 8px;
+  background: rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.nexis-app .sidebar-foot {
+  padding: 8px 12px 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nexis-app .sidebar-collapse {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  color: var(--text-nav);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.nexis-app .sidebar-collapse:hover {
+  background: var(--nav-bg-hover);
+  color: #fff;
+}
+
+.nexis-app .sidebar-collapse svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+.nexis-app .shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--page-bg);
+}
+
+.nexis-app .topbar {
+  height: 46px;
+  background: var(--nav-bg);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 var(--content-pad-x);
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.nexis-app .search-wrap {
+  flex: 1 1 auto;
+  max-width: 560px;
+  margin: 0;
+  min-width: 0;
+}
+
+.nexis-app .search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  background: #3e5166;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a8b8c8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.nexis-app .search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.nexis-app .search input::placeholder {
+  color: #8fa3b5;
+}
+
+.nexis-app .kbd-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.nexis-app .kbd {
+  font-size: 11px;
+  padding: 2px 5px;
+  border-radius: 2px;
+  background: #1f2d3d;
+  color: #cbd6e2;
+  border: 1px solid #3d5166;
+}
+
+.nexis-app .topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.nexis-app .topbar-vr {
+  width: 1px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.nexis-app .topbar-icon-group {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nexis-app .icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  color: var(--text-nav);
+}
+
+.nexis-app .icon-btn:hover {
+  background: var(--nav-bg-hover);
+  color: #fff;
+}
+
+.nexis-app .icon-btn svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nexis-app .upgrade {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--orange-upgrade);
+  padding: 0 6px;
+}
+
+.nexis-app .upgrade:hover {
+  text-decoration: underline;
+}
+
+.nexis-app .user-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 3px;
+  border-radius: var(--radius);
+  color: var(--text-nav);
+  font-size: 12px;
+  max-width: 150px;
+}
+
+.nexis-app .user-pill:hover {
+  background: var(--nav-bg-hover);
+}
+
+.nexis-app .user-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #5c7cfa;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+
+.nexis-app .user-pill span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nexis-app .main {
+  flex: 1;
+  min-height: 0;
+  padding: 12px var(--content-pad-x) 20px;
+  overflow: auto;
+  background: var(--page-bg);
+}
+
+.nexis-app .nexis-panel {
+  max-width: 1280px;
+  background: var(--panel-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+}
+
+.nexis-app .nexis-panel h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-slate);
+  letter-spacing: -0.02em;
+}
+
+.nexis-app .nexis-panel p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-label);
+  line-height: 1.45;
+}
+
+.nexis-app .nexis-panel .link-teal {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.nexis-app .nexis-panel .link-teal:hover {
+  color: var(--teal-hover);
+  text-decoration: underline;
+}
+
+.nexis-app a.link-teal {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.nexis-app a.link-teal:hover {
+  color: var(--teal-hover);
+  text-decoration: underline;
+}
+
+/* --- Extended from index.html (record / profile / activity / AI) — same tokens only --- */
+.nexis-app {
+  --qa-circle-bg: #f8fafc;
+  --qa-ring: #c9d4df;
+  --collapse-bg: #e5eaf2;
+  --ai-badge: #ec4899;
+  --card-gap: 14px;
+  --activity-inset: 10px;
+}
+
+.nexis-app .muted {
+  color: var(--text-label);
+  font-size: 12px;
+}
+
+.nexis-app .nexis-page-head {
+  margin-bottom: 10px;
+}
+
+.nexis-app .nexis-page-head h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-slate);
+  letter-spacing: -0.02em;
+}
+
+.nexis-app .nexis-page-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-label);
+  line-height: 1.45;
+}
+
+.nexis-app .cols {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.95fr) minmax(340px, 1.65fr) minmax(240px, 0.95fr);
+  gap: var(--card-gap);
+  align-items: start;
+  max-width: 1280px;
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .nexis-app .cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nexis-app .card {
+  background: var(--panel-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.nexis-app .profile-stack {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.nexis-app .breadcrumb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  min-height: 28px;
+}
+
+.nexis-app .breadcrumb {
+  font-size: 13px;
+}
+
+.nexis-app .breadcrumb a {
+  color: var(--teal);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nexis-app .breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.nexis-app .breadcrumb-actions {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--teal);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 2px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.nexis-app .breadcrumb-actions:hover {
+  color: var(--teal-hover);
+  text-decoration: underline;
+}
+
+.nexis-app .profile-head {
+  padding: 16px 16px 14px;
+}
+
+.nexis-app .identity {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.nexis-app .avatar-lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #253342;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.nexis-app .identity h1 {
+  margin: 0 0 3px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-slate);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.nexis-app .title-line {
+  font-size: 13px;
+  color: var(--text-label);
+  font-weight: 400;
+  margin-bottom: 5px;
+}
+
+.nexis-app .email-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.nexis-app .quick-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.nexis-app .qa-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.nexis-app .qa {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--qa-ring);
+  display: grid;
+  place-items: center;
+  color: var(--text-slate);
+  background: var(--qa-circle-bg);
+}
+
+.nexis-app .qa:hover {
+  background: #fff;
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.nexis-app .qa svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+}
+
+.nexis-app .qa-label {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-label);
+  text-align: center;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nexis-app .section {
+  border-top: 1px solid var(--border);
+}
+
+.nexis-app .section-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+  text-align: left;
+  background: var(--panel-white);
+}
+
+.nexis-app .section-h:hover {
+  background: #fafcfd;
+}
+
+.nexis-app .section-h-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-slate);
+}
+
+.nexis-app .chev {
+  width: 12px;
+  height: 12px;
+  stroke: var(--teal);
+  fill: none;
+  stroke-width: 2.2;
+  flex-shrink: 0;
+  transition: transform 0.15s;
+}
+
+.nexis-app .section:not(.open) .chev {
+  transform: rotate(-90deg);
+}
+
+.nexis-app .section-body {
+  display: none;
+  padding: 0 16px 16px;
+  min-width: 0;
+}
+
+.nexis-app .section.open .section-body {
+  display: block;
+}
+
+.nexis-app .fields .field {
+  display: block;
+  padding: 10px 0 14px;
+  margin: 0;
+  border-bottom: 1px solid #eaf0f6;
+  font-size: 13px;
+}
+
+.nexis-app .fields .field:first-of-type {
+  padding-top: 2px;
+}
+
+.nexis-app .fields .field:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.nexis-app .fields .field dt {
+  margin: 0 0 4px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-label);
+}
+
+.nexis-app .fields .field dd {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-slate);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.nexis-app .record-tabs-outer {
+  margin-bottom: var(--card-gap);
+  padding: 0 var(--activity-inset);
+}
+
+.nexis-app .record-tabs-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  flex-wrap: wrap;
+  overflow: visible;
+  padding: 0;
+}
+
+.nexis-app .record-tab {
+  position: relative;
+  padding: 9px 16px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-label);
+  background: var(--inactive-tab-bg);
+  border: 1px solid var(--border-input);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  margin-right: 4px;
+  margin-bottom: -1px;
+  z-index: 0;
+}
+
+.nexis-app .record-tab.active {
+  font-weight: 700;
+  color: var(--text-slate);
+  background: var(--panel-white);
+  border-color: var(--border);
+  border-bottom-color: var(--panel-white);
+  z-index: 2;
+}
+
+.nexis-app .record-panel {
+  position: relative;
+  z-index: 1;
+  margin-top: -1px;
+  background: var(--page-bg);
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+
+.nexis-app .tab-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--page-bg);
+}
+
+.nexis-app .activity-search {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  background: var(--panel-white);
+  box-shadow: 0 1px 2px rgba(45, 62, 80, 0.06);
+}
+
+.nexis-app .activity-search input,
+.nexis-app .activity-search textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  min-width: 0;
+  color: var(--text-slate);
+  font-family: inherit;
+  resize: vertical;
+}
+
+.nexis-app .activity-search textarea {
+  min-height: 72px;
+  padding: 8px 0;
+}
+
+.nexis-app .collapse-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-slate);
+  background: var(--collapse-bg);
+  border-radius: var(--radius);
+  border: none;
+  flex-shrink: 0;
+}
+
+.nexis-app .collapse-all:hover {
+  background: #d8dee8;
+}
+
+.nexis-app .subtabs {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--page-bg);
+}
+
+.nexis-app .subtab {
+  position: relative;
+  padding: 12px 12px 11px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-label);
+  background: transparent;
+  border: none;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+
+.nexis-app .subtab:first-child {
+  padding-left: 0;
+}
+
+.nexis-app .subtab.active {
+  font-weight: 700;
+  color: var(--text-slate);
+}
+
+.nexis-app .subtab.active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 3px;
+  background: var(--text-slate);
+  border-radius: 1px 1px 0 0;
+}
+
+.nexis-app .subtab.active:first-child::after {
+  left: 0;
+}
+
+.nexis-app .timeline {
+  padding: 4px 0 16px;
+  background: var(--page-bg);
+}
+
+.nexis-app .month-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-label);
+  margin: 0 0 12px;
+}
+
+.nexis-app .tl-item {
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  background: var(--panel-white);
+  box-shadow: var(--shadow-card);
+}
+
+.nexis-app .tl-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.nexis-app .tl-title-main {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-slate);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.nexis-app .tl-by {
+  font-weight: 600;
+  color: var(--text-label);
+}
+
+.nexis-app .tl-time {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-label);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.nexis-app .tl-body {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.nexis-app .breeze-wrap {
+  margin: 0 0 var(--card-gap);
+}
+
+.nexis-app .ai-gradient-frame {
+  border-radius: var(--radius-sm);
+  padding: 1px;
+  background: linear-gradient(105deg, #c4b5fd 0%, #ddd6fe 40%, #fdba74 100%);
+  box-shadow: var(--shadow-card);
+}
+
+.nexis-app .ai-card-inner {
+  background: var(--panel-white);
+  border-radius: calc(var(--radius-sm) - 1px);
+  padding: 12px 12px 12px;
+}
+
+.nexis-app .ai-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-slate);
+  margin: 0 0 6px;
+}
+
+.nexis-app .ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--ai-badge);
+  padding: 3px 7px 3px 5px;
+  border-radius: 3px;
+  letter-spacing: 0.02em;
+}
+
+.nexis-app .ai-generated {
+  font-size: 12px;
+  color: var(--text-label);
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.nexis-app .ai-body {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.nexis-app .ask-btn {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teal);
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-input);
+  background: #fff;
+}
+
+.nexis-app .ask-btn:hover {
+  border-color: var(--teal);
+  background: #f0fbfc;
+}
+
+.nexis-app .related {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel-white);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.nexis-app .related .section-h-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--panel-white);
+}
+
+.nexis-app .related .section:first-child .section-h-row {
+  border-top: none;
+}
+
+.nexis-app .related .section-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.nexis-app .related-blurb {
+  font-size: 13px;
+  color: var(--text-label);
+  line-height: 1.45;
+  margin: 0 0 10px;
+  font-weight: 400;
+}
+
+.nexis-app .nexis-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-slate);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  background: var(--inactive-tab-bg);
+  margin-right: 6px;
+  margin-bottom: 4px;
+}
+
+.nexis-app .nexis-pill-urgent {
+  border-color: #f59e0b;
+  color: #b45309;
+  background: #fffbeb;
+}
+
+.nexis-app .nexis-pill-overdue {
+  border-color: #e84220;
+  color: #9a3412;
+  background: #fff7ed;
+}
+
+/* Content column without outer card (matches list-on-canvas pattern used on Comps-style pages). */
+.nexis-app .nexis-content-col {
+  max-width: 1280px;
+}
+
+.nexis-app .nexis-queue-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  background: var(--panel-white);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: inherit;
+}
+
+.nexis-app a.nexis-queue-row:hover {
+  border-color: var(--teal);
+}
+
+.nexis-app .nexis-queue-meta {
+  font-size: 12px;
+  color: var(--text-label);
+  margin-top: 4px;
+}
+
+.nexis-app .nexis-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.nexis-app .nexis-filter-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--teal);
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.nexis-app .nexis-filter-link:hover {
+  text-decoration: underline;
+}
+
+.nexis-app .nexis-filter-link.active {
+  background: var(--inactive-tab-bg);
+  color: var(--text-slate);
+  border: 1px solid var(--border-input);
+  text-decoration: none;
+}
+
+.nexis-app .nexis-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.nexis-app .nexis-table th,
+.nexis-app .nexis-table td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.nexis-app .nexis-table th {
+  background: var(--inactive-tab-bg);
+  font-weight: 700;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-draft {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--panel-white);
+  box-shadow: var(--shadow-card);
+}
+
+.nexis-app .nexis-draft-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.nexis-app .nexis-settings-group {
+  margin-bottom: 18px;
+}
+
+.nexis-app .nexis-settings-group h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eaf0f6;
+  font-size: 13px;
+}
+
+.nexis-app .nexis-toggle-row:last-child {
+  border-bottom: none;
+}
+
+.nexis-app input.nexis-check {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--teal);
+}

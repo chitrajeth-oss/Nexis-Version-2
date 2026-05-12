@@ -1,0 +1,24 @@
+---
+description: Nexis UI — structure-first, HubSpot reference, small steps, stop on visual drift
+alwaysApply: true
+---
+
+# Nexis UI & workflow discipline
+
+Applies when changing **Nexis** UI (`(nexis)` routes, `nexis-shell.css`, `components/nexis/*`, or Nexis-related data used by those screens).
+
+## Order of work (mandatory)
+
+1. **Before any page or workflow change:** In the response, put the **intended UI structure first** — region hierarchy, major blocks, and navigation/entry points (short bullets or ASCII sketch). **Then** the implementation for **that one step** may follow in the same response (structure always appears above the diff/code discussion).
+2. **Then** implement **one small step** (one page section, one flow slice, or one correction — not bundled redesigns).
+3. **Visual source of truth:** Repo root **`index.html`** HubSpot-style layout and **`src/styles/nexis-shell.css`** only. Extend `nexis-shell.css` by **lifting** patterns from `index.html` (tokens, spacing, cards, tabs, columns) — **do not** introduce Tailwind, shadcn theme tokens, or a parallel design system on Nexis screens.
+4. **Scope & behavior:** **`Nexis_Product_Document.md`** only — what exists in V1, copy, mocks, and flows.
+5. **Template folder:** **Routing / file layout / Next patterns** only — not template visuals.
+
+## Drift control
+
+- If implementation **deviates** from the reference (colors, radii, borders, shadows, spacing, card treatment): **stop**, fix the deviation, **do not** add new pages or features until the current step matches the reference again.
+
+## Handoff
+
+- After each small step, state what to **open in the browser** to verify and wait for user confirmation before the next structure → implement cycle (unless the user explicitly asks to chain steps).

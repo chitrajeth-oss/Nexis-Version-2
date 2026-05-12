@@ -1,0 +1,63 @@
+/*
+label: HubSpot
+value: hubspot
+*/
+
+:root[data-theme-preset="hubspot"] {
+  --radius: 0.75rem;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #ff7a59;
+  --primary-foreground: #ffffff;
+  --secondary: #00a4bd;
+  --secondary-foreground: #ffffff;
+  --muted: #f3f7fb;
+  --muted-foreground: #475569;
+  --accent: #ff7a59;
+  --accent-foreground: #ffffff;
+  --destructive: #ff7a59;
+  --border: #d6e0ec;
+  --input: #eff4fb;
+  --ring: #ff7a59;
+  --chart-1: #ff7a59;
+  --chart-2: #00a4bd;
+  --chart-3: #ffc6b2;
+  --chart-4: #7ce1f4;
+  --chart-5: #edf2ff;
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #ff7a59;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #00a4bd;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1e293b;
+  --sidebar-ring: #ff7a59;
+  --background: #eef4fb;
+  --foreground: #0f172a;
+  --shadow-2xs: 0px 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-xs: 0px 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0px 2px 6px rgba(15, 23, 42, 0.08);
+  --shadow: 0px 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0px 8px 22px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0px 12px 32px rgba(15, 23, 42, 0.12);
+  --shadow-xl: 0px 20px 40px rgba(15, 23, 42, 0.14);
+  --shadow-2xl: 0px 24px 60px rgba(15, 23, 42, 0.16);
+}
+
+.dark:root[data-theme-preset="hubspot"] {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: #141e2a;
+  --card-foreground: #f8fafc;
+  --popover: #152337;
+  --popover-foreground: #f8fafc;
+  --muted: #1f2937;
+  --muted-foreground: #cbd5e1;
+  --border: #334155;
+  --input: #1f2937;
+  --sidebar: #020617;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-border: #334155;
+}

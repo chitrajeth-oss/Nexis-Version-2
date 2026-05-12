@@ -1,0 +1,18 @@
+
+
+Prompt 1 — Reset and scope:
+
+Start from scratch and ignore all prior styling, spacing, layout, and visual assumptions. Use the attached Nexis_Product_Document.md as the only product source for pages, workflows, and feature scope. Use the Template_next-js-and-shadcn-ui folder only for app structure and workflow scaffolding. The visual design must strictly follow the already built HubSpot-style dashboard page I created, with no visual drift, no added curves, and no style from the template except structure. Build efficiently in small steps and stop after each step so the UI can be checked before continuing.
+
+
+Prompt 2 — V1 build:
+
+Build V1 of the full application using the template for workflow structure only and the HubSpot-style dashboard page as the exact visual reference. Implement only the V1 pages and flows defined in the Nexis_Product_Document.md: Today, Inbox, Lead Detail, Comps, and minimal Settings. Keep the same HubSpot-style colors, look, feel, spacing, edges, and card treatment across every page. Do not introduce any new styling system. Keep the build lightweight and only move to the next step after the current UI is verified.
+
+
+
+Prompt 3 — Step-by-step control:
+
+Before making each page or workflow change, first present the intended UI structure and only then implement it. Keep each step small and aligned with the HubSpot-style dashboard reference. If anything deviates visually, stop and correct it before adding more pages. Use the template only for structure and the product document only for behavior and scope.
+
+

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project report — Nexis</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: #fff;
+      color: #000;
+      min-height: 100vh;
+    }
+    header {
+      border-bottom: 2px solid #000;
+      padding: 12px 16px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .counts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      font-size: 0.875rem;
+    }
+    .counts span { white-space: nowrap; }
+    .muted { color: #333; }
+    main { padding: 0 16px 24px; }
+    .wrap {
+      border: 2px solid #000;
+      margin-top: 12px;
+      overflow: auto;
+      max-height: calc(100vh - 150px);
+    }
+    table.report {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .report th,
+    .report td {
+      border: 1px solid #000;
+      padding: 8px 10px;
+      vertical-align: middle;
+      font-size: 0.875rem;
+    }
+    .report thead th {
+      background: #f6f6f6;
+      font-weight: 700;
+      position: relative;
+    }
+    .report td.item {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .report td.progress-cell { white-space: normal; }
+    .rsz {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 8px;
+      height: 100%;
+      cursor: col-resize;
+      user-select: none;
+      touch-action: none;
+      background: linear-gradient(to left, #ddd 0 35%, transparent 35% 100%);
+    }
+    .rsz:hover { background: linear-gradient(to left, #bbb 0 35%, transparent 35% 100%); }
+    .bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pct {
+      font-variant-numeric: tabular-nums;
+      min-width: 3.2ch;
+      font-weight: 600;
+    }
+    .bar {
+      flex: 1;
+      height: 10px;
+      border: 1px solid #000;
+      background: #fff;
+      min-width: 40px;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      background: #000;
+      width: 0%;
+    }
+    footer {
+      padding: 10px 16px;
+      font-size: 0.75rem;
+      color: #333;
+      border-top: 1px solid #000;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Work tracking — progress</h1>
+    <div class="counts" id="counts"></div>
+    <p class="muted" style="margin:8px 0 0;font-size:0.8rem;">Columns: Item | Status | Progress. Drag the shaded edge on a header cell to resize that column.</p>
+  </header>
+  <main>
+    <div class="wrap">
+      <table class="report" id="tbl">
+        <colgroup>
+          <col id="col-item" style="width: 56%" />
+          <col id="col-status" style="width: 22%" />
+          <col id="col-progress" style="width: 22%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Item<span class="rsz" data-resizer="0" title="Drag to resize"></span></th>
+            <th scope="col">Status<span class="rsz" data-resizer="1" title="Drag to resize"></span></th>
+            <th scope="col">Progress</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </main>
+  <footer>Keep <code>project-report.csv</code>, embedded JSON below, and <code>tracker.md</code> aligned when updating.</footer>
+
+  <script type="application/json" id="report-rows">
+[
+  {"kind":"Project","item":"Nexis","status":"In progress","progress":30},
+  {"kind":"Epic","item":"Workspace OS","status":"In progress","progress":55},
+  {"kind":"Feature","item":"Rules & reports","status":"In progress","progress":90},
+  {"kind":"Story","item":"Always-on agent behavior","status":"Done","progress":100},
+  {"kind":"Story","item":"Work-tracking artifacts","status":"Done","progress":100},
+  {"kind":"Task","item":"Author workspace-os.mdc","status":"Done","progress":100},
+  {"kind":"Task","item":"Add README and tracker.md","status":"Done","progress":100},
+  {"kind":"Task","item":"Seed project-report CSV and HTML","status":"Done","progress":100},
+  {"kind":"Task","item":"Confirm Project/Epic names for product backlog","status":"Not started","progress":0}
+]
+  </script>
+
+  <script>
+    (function () {
+      const rows = JSON.parse(document.getElementById("report-rows").textContent);
+      const tbody = document.getElementById("tbody");
+      const countsEl = document.getElementById("counts");
+      const tbl = document.getElementById("tbl");
+      const cItem = document.getElementById("col-item");
+      const cStatus = document.getElementById("col-status");
+      const cProg = document.getElementById("col-progress");
+
+      function countKind(k) {
+        return rows.filter((r) => r.kind === k).length;
+      }
+      const epicN = countKind("Epic");
+      const bits = [
+        `<span><strong>Features</strong>: ${countKind("Feature")}</span>`,
+        `<span><strong>Stories</strong>: ${countKind("Story")}</span>`,
+        `<span><strong>Tasks</strong>: ${countKind("Task")}</span>`,
+      ];
+      if (epicN > 1) bits.unshift(`<span><strong>Epics</strong>: ${epicN}</span>`);
+      countsEl.innerHTML = bits.join("");
+
+      for (const r of rows) {
+        const tr = document.createElement("tr");
+        const label =
+          r.kind === "Project" || r.kind === "Epic" || r.kind === "Feature"
+            ? `[${r.kind}] ${r.item}`
+            : `  [${r.kind}] ${r.item}`;
+        const pct = Math.max(0, Math.min(100, Number(r.progress) || 0));
+        const td1 = document.createElement("td");
+        td1.className = "item";
+        td1.textContent = label;
+        const td2 = document.createElement("td");
+        td2.textContent = r.status;
+        const td3 = document.createElement("td");
+        td3.className = "progress-cell";
+        td3.innerHTML =
+          `<div class="bar-wrap"><span class="pct">${pct}%</span><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+        tr.appendChild(td1);
+        tr.appendChild(td2);
+        tr.appendChild(td3);
+        tbody.appendChild(tr);
+      }
+
+      function headerCellWidths() {
+        const th = tbl.rows[0].cells;
+        return [0, 1, 2].map((i) => th[i].getBoundingClientRect().width);
+      }
+
+      let drag = null;
+      document.querySelectorAll(".rsz").forEach((el) => {
+        el.addEventListener("mousedown", (e) => {
+          const idx = Number(el.getAttribute("data-resizer"));
+          const [w1, w2, w3] = headerCellWidths();
+          drag = { idx, startX: e.clientX, w1, w2, w3 };
+          e.preventDefault();
+        });
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!drag) return;
+        const dx = e.clientX - drag.startX;
+        if (drag.idx === 0) {
+          let n1 = drag.w1 + dx;
+          let n2 = drag.w2 - dx;
+          if (n1 < 96) {
+            n2 -= 96 - n1;
+            n1 = 96;
+          }
+          if (n2 < 80) {
+            n1 -= 80 - n2;
+            n2 = 80;
+          }
+          cItem.style.width = `${Math.round(n1)}px`;
+          cStatus.style.width = `${Math.round(n2)}px`;
+        } else {
+          let n2 = drag.w2 + dx;
+          let n3 = drag.w3 - dx;
+          if (n2 < 80) {
+            n3 -= 80 - n2;
+            n2 = 80;
+          }
+          if (n3 < 96) {
+            n2 -= 96 - n3;
+            n3 = 96;
+          }
+          cStatus.style.width = `${Math.round(n2)}px`;
+          cProg.style.width = `${Math.round(n3)}px`;
+        }
+      });
+
+      window.addEventListener("mouseup", () => {
+        drag = null;
+      });
+    })();
+  </script>
+</body>
+</html>

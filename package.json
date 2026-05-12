@@ -1,0 +1,11 @@
+{
+  "name": "nexis-workspace",
+  "private": true,
+  "description": "Run the Next.js app from the repo root (avoids empty-folder npm errors).",
+  "scripts": {
+    "dev": "npm run dev --prefix Template_next-js-and-shadcn-ui",
+    "build": "npm run build --prefix Template_next-js-and-shadcn-ui",
+    "start": "npm run start --prefix Template_next-js-and-shadcn-ui",
+    "lint": "npm run lint --prefix Template_next-js-and-shadcn-ui"
+  }
+}
