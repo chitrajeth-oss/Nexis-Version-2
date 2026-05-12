@@ -1,60 +1,184 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
+import { Fragment, Suspense } from "react";
+
+import { NexisPreferenceSync } from "@/components/nexis/nexis-preference-sync";
+import { CMA_WORKSPACE_HAWTHORNE } from "@/data/cma-workspace";
+
+type NavSubItem = {
+  href: string;
+  label: string;
+  workspace: string;
+};
 
 type NavItem = {
   href: string;
   label: string;
   icon: ReactNode;
   match: (pathname: string) => boolean;
+  chevron?: boolean;
+  subitems?: NavSubItem[];
 };
 
 const nav: NavItem[] = [
-  { href: "/today", label: "Today", icon: <IconToday />, match: (p) => p === "/today" },
-  { href: "/inbox", label: "Inbox", icon: <IconInbox />, match: (p) => p === "/inbox" },
-  { href: "/lead", label: "Lead detail", icon: <IconLead />, match: (p) => p.startsWith("/lead") },
-  { href: "/comps", label: "Comps", icon: <IconComps />, match: (p) => p === "/comps" },
+  { href: "/today", label: "Dashboard", icon: <IconDashboard />, match: (p) => p === "/today" },
+  { href: "/inbox", label: "Leads Inbox", icon: <IconInbox />, match: (p) => p === "/inbox" },
+  { href: "/follow-up", label: "Follow-up Queue", icon: <IconClipboard />, match: (p) => p.startsWith("/follow-up") },
+  { href: "/pipeline", label: "Pipeline", icon: <IconPipeline />, match: (p) => p.startsWith("/pipeline") },
+  {
+    href: "/property-interest",
+    label: "Property Interest",
+    icon: <IconPropertyInterest />,
+    match: (p) => p.startsWith("/property-interest"),
+  },
+  {
+    href: "/comps",
+    label: "Comps / CMA",
+    icon: <IconShield />,
+    match: (p) => p.startsWith("/comps"),
+    chevron: true,
+    subitems: [
+      {
+        href: `/comps?workspace=${CMA_WORKSPACE_HAWTHORNE.id}`,
+        label: CMA_WORKSPACE_HAWTHORNE.sidebarLabel,
+        workspace: CMA_WORKSPACE_HAWTHORNE.id,
+      },
+    ],
+  },
+  { href: "/templates", label: "Templates & Replies", icon: <IconTemplates />, match: (p) => p.startsWith("/templates") },
   { href: "/settings", label: "Settings", icon: <IconSettings />, match: (p) => p === "/settings" },
 ];
 
-export function NexisChrome({ children, fontClassName }: { children: ReactNode; fontClassName: string }) {
-  const pathname = usePathname();
+function isSubActive(searchParams: URLSearchParams, sub: NavSubItem) {
+  const ws = searchParams.get("workspace");
+  if (sub.workspace === CMA_WORKSPACE_HAWTHORNE.id) {
+    return ws === CMA_WORKSPACE_HAWTHORNE.id || ws === null;
+  }
+  return ws === sub.workspace;
+}
 
+function NexisSidebarNavItems() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  return (
+    <>
+      {nav.map((item) => {
+        const active = item.match(pathname);
+        const className = `nav-row${active ? " active" : ""}${item.chevron ? " nav-row--with-chevron" : ""}`;
+        return (
+          <Fragment key={item.href}>
+            <Link href={item.href} className={className}>
+              <span className="nav-row-inner">
+                {item.icon}
+                <span className="nav-row-label">{item.label}</span>
+              </span>
+              {item.chevron ? (
+                <span className="nav-row-chevron" aria-hidden>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              ) : null}
+            </Link>
+            {item.subitems && item.match(pathname)
+              ? item.subitems.map((sub) => {
+                  const subActive = isSubActive(searchParams, sub);
+                  return (
+                    <Link
+                      key={sub.href}
+                      href={sub.href}
+                      className={`nav-row nav-row--sub${subActive ? " active" : ""}`}
+                    >
+                      <span className="nav-row-label">{sub.label}</span>
+                    </Link>
+                  );
+                })
+              : null}
+          </Fragment>
+        );
+      })}
+    </>
+  );
+}
+
+export function NexisChrome({ children, fontClassName }: { children: ReactNode; fontClassName: string }) {
   return (
     <div className={`nexis-app ${fontClassName}`}>
       <aside className="sidebar" aria-label="Main navigation">
         <div className="sidebar-brand-row">
-          <Link href="/today" className="sidebar-brand" title="Nexis" aria-label="Nexis home">
-            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <g stroke="currentColor" strokeLinecap="butt" strokeLinejoin="miter">
-                <path strokeWidth="4.1" d="M8 3.5V28.5" />
-                <path strokeWidth="4.1" d="M24 3.5V28.5" />
-                <path strokeWidth="4" d="M10.2 3.5L21.8 28.5" />
-                <path strokeWidth="1.35" d="M10.2 28.5L21.8 3.5" />
-              </g>
-            </svg>
+          <Link href="/today" className="sidebar-brand-link" title="Nexis home" aria-label="Nexis home">
+            <span className="sidebar-brand">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <g stroke="currentColor" strokeLinecap="butt" strokeLinejoin="miter">
+                  <path strokeWidth="4.1" d="M8 3.5V28.5" />
+                  <path strokeWidth="4.1" d="M24 3.5V28.5" />
+                  <path strokeWidth="4" d="M10.2 3.5L21.8 28.5" />
+                  <path strokeWidth="1.35" d="M10.2 28.5L21.8 3.5" />
+                </g>
+              </svg>
+            </span>
+            <span className="sidebar-brand-text">Nexis</span>
           </Link>
         </div>
-        <nav className="sidebar-nav">
-          {nav.map((item) => {
-            const active = item.match(pathname);
-            const className = `nav-row${active ? " active" : ""}`;
-            return (
-              <Link key={item.href} href={item.href} className={className}>
-                {item.icon}
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-        <div className="sidebar-foot">
-          <button className="sidebar-collapse" type="button" aria-label="Collapse navigation" disabled title="V1 placeholder">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M15 6l-6 6 6 6" />
-            </svg>
+
+        <div className="sidebar-quick-row">
+          <button type="button" className="sidebar-quick-create" title="V1 placeholder">
+            <span className="sidebar-quick-create-icon" aria-hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8v8M8 12h8" strokeLinecap="round" />
+              </svg>
+            </span>
+            Quick Create
           </button>
+          <Link href="/inbox" className="sidebar-mail-btn" aria-label="Open mail" title="Leads Inbox">
+            <IconInbox />
+          </Link>
+        </div>
+
+        <nav className="sidebar-nav">
+          <Suspense fallback={null}>
+            <NexisSidebarNavItems />
+          </Suspense>
+        </nav>
+
+        <div className="sidebar-bottom">
+          <div className="sidebar-promo">
+            <div className="sidebar-promo-title">Looking for something more?</div>
+            <p className="sidebar-promo-body muted">
+              Open an issue or do reach out to me on{" "}
+              <a
+                href="https://x.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sidebar-promo-x"
+                aria-label="X (Twitter)"
+              >
+                <IconXLogo />
+              </a>
+              .
+            </p>
+          </div>
+          <div className="sidebar-user">
+            <div className="sidebar-user-avatar" aria-hidden>
+              N
+            </div>
+            <div className="sidebar-user-text">
+              <div className="sidebar-user-name">Mani Dev Ai</div>
+              <div className="sidebar-user-email muted">hello@manidevai.com</div>
+            </div>
+            <button type="button" className="sidebar-user-menu" aria-label="Account menu" title="V1 placeholder">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="12" cy="5" r="1.5" />
+                <circle cx="12" cy="12" r="1.5" />
+                <circle cx="12" cy="19" r="1.5" />
+              </svg>
+            </button>
+          </div>
         </div>
       </aside>
 
@@ -121,19 +245,32 @@ export function NexisChrome({ children, fontClassName }: { children: ReactNode; 
           </div>
         </header>
 
-        <div className="main">{children}</div>
+        <div className="main">
+          <Suspense fallback={null}>
+            <NexisPreferenceSync />
+          </Suspense>
+          {children}
+        </div>
       </div>
     </div>
   );
 }
 
-function IconToday() {
+function IconXLogo() {
+  return (
+    <svg className="sidebar-promo-x-svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+      />
+    </svg>
+  );
+}
+
+function IconDashboard() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="4" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="14" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="4" y="14" width="6" height="6" rx="1" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="14" y="14" width="6" height="6" rx="1" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-5v-7H10v7H5a1 1 0 01-1-1v-9.5z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -147,20 +284,47 @@ function IconInbox() {
   );
 }
 
-function IconLead() {
+function IconClipboard() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M6 20v-1a4 4 0 014-4h4a4 4 0 014 4v1" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M9 4h6l1 2h3a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h3l1-2z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M9 4v2h6V4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8 11h8M8 15h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
 
-function IconComps() {
+function IconPipeline() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 19V5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M4 14h4l3-5 4 8 3-3h6" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M6 19V5M12 19v-7M18 19V9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function IconPropertyInterest() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-4v-8h-6v8H5a1 1 0 01-1-1v-9.5z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="12" cy="9" r="2" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function IconShield() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V7l8-4z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function IconTemplates() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="10" rx="1" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <rect x="3" y="15" width="8" height="6" rx="1" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <rect x="13" y="15" width="8" height="6" rx="1" fill="none" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   );
 }

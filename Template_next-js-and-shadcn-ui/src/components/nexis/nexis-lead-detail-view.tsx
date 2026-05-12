@@ -50,7 +50,11 @@ export function NexisLeadDetailView({ lead }: { lead: Lead }) {
   });
   const anchor = messages[messages.length - 1]?.timestamp ?? lead.lastMessageTime;
   const drafts = replyDrafts(lead);
-  const compsHref = `/comps?subject=${encodeURIComponent(lead.propertyInterest ?? "Selected property")}`;
+  const compsParams = new URLSearchParams();
+  if (lead.id === "9") compsParams.set("workspace", "hawthorne");
+  if (lead.propertyInterest) compsParams.set("subject", lead.propertyInterest);
+  const compsQuery = compsParams.toString();
+  const compsHref = compsQuery ? `/comps?${compsQuery}` : "/comps";
 
   return (
     <div className="cols">
