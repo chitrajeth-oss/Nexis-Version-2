@@ -23,11 +23,27 @@ type NavItem = {
   subitems?: NavSubItem[];
 };
 
+function matchLeadPath(p: string) {
+  return p === "/lead" || /^\/lead\/[^/]+$/.test(p);
+}
+
+function matchCrmPath(p: string) {
+  return p === "/crm" || p.startsWith("/crm/");
+}
+
 const nav: NavItem[] = [
   { href: "/today", label: "Dashboard", icon: <IconDashboard />, match: (p) => p === "/today" },
   { href: "/inbox", label: "Leads Inbox", icon: <IconInbox />, match: (p) => p === "/inbox" },
+  { href: "/crm", label: "Lead 1", icon: <IconCrm />, match: matchCrmPath },
+  { href: "/lead", label: "Lead 2", icon: <IconLead />, match: matchLeadPath },
   { href: "/follow-up", label: "Follow-up Queue", icon: <IconClipboard />, match: (p) => p.startsWith("/follow-up") },
   { href: "/pipeline", label: "Pipeline", icon: <IconPipeline />, match: (p) => p.startsWith("/pipeline") },
+  {
+    href: "/contacts",
+    label: "Contacts",
+    icon: <IconContacts />,
+    match: (p) => p.startsWith("/contacts"),
+  },
   {
     href: "/property-interest",
     label: "Property Interest",
@@ -267,10 +283,39 @@ function IconXLogo() {
   );
 }
 
+function IconCrm() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M4 6.5h7V12H4V6.5zM13 6.5h7V12h-7V6.5zM4 13.5h7V19H4v-5.5zM13 13.5h7V19h-7v-5.5z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function IconDashboard() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-5v-7H10v7H5a1 1 0 01-1-1v-9.5z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function IconLead() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="9" r="4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M6 20v-1a4 4 0 014-4h4a4 4 0 014 4v1"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -298,6 +343,21 @@ function IconPipeline() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M6 19V5M12 19v-7M18 19V9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function IconContacts() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 0008zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

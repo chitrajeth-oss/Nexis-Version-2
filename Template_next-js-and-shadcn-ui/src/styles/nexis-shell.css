@@ -49,13 +49,14 @@
 }
 
 .nexis-app .sidebar {
-  width: 200px;
+  width: 218px;
   flex-shrink: 0;
   background: var(--nav-bg);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   padding: 0 0 10px;
+  overflow-x: hidden;
 }
 
 .nexis-app .sidebar-brand-row {
@@ -289,6 +290,7 @@
   padding: 4px 8px 12px;
   flex: 1 1 auto;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
 }
 
@@ -574,6 +576,10 @@
   box-shadow:
     0 -1px 0 rgba(45, 62, 80, 0.04),
     -1px 0 0 rgba(45, 62, 80, 0.03);
+}
+
+.nexis-app .main:has(.nexis-main-tint) {
+  background: var(--page-bg);
 }
 
 .nexis-app .nexis-panel {
@@ -961,6 +967,22 @@
   z-index: 2;
 }
 
+.nexis-app .record-tab:hover {
+  color: var(--text-slate);
+}
+
+.nexis-app .record-tabs-divider {
+  align-self: stretch;
+  width: 1px;
+  background: var(--border);
+  margin: 0 10px 8px auto;
+  min-height: 22px;
+}
+
+.nexis-app .record-tabs-bar .btn-customize {
+  margin-bottom: 8px;
+}
+
 .nexis-app .record-panel {
   position: relative;
   z-index: 1;
@@ -1014,6 +1036,26 @@
   padding: 8px 0;
 }
 
+.nexis-app .activity-search .search-icon {
+  order: 2;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  margin-left: 8px;
+}
+
+.nexis-app .activity-search .search-icon svg {
+  width: 15px;
+  height: 15px;
+  stroke: var(--text-label);
+  fill: none;
+  stroke-width: 2;
+}
+
+.nexis-app .activity-search input::placeholder {
+  color: #a0aec0;
+}
+
 .nexis-app .collapse-all {
   display: inline-flex;
   align-items: center;
@@ -1056,6 +1098,10 @@
 
 .nexis-app .subtab:first-child {
   padding-left: 0;
+}
+
+.nexis-app .subtab:hover {
+  color: var(--text-slate);
 }
 
 .nexis-app .subtab.active {
@@ -1140,6 +1186,32 @@
   margin: 0 0 var(--card-gap);
 }
 
+.nexis-app .breeze-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 28px;
+  margin: 0 0 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-slate);
+  box-sizing: content-box;
+}
+
+.nexis-app .breeze-header .chev {
+  stroke: var(--teal);
+}
+
+.nexis-app .breeze-header:hover {
+  color: var(--text);
+}
+
 .nexis-app .ai-gradient-frame {
   border-radius: var(--radius-sm);
   padding: 1px;
@@ -1163,6 +1235,19 @@
   margin: 0 0 6px;
 }
 
+.nexis-app .ai-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.nexis-app .ai-title-row .ai-title {
+  margin: 0;
+}
+
 .nexis-app .ai-badge {
   display: inline-flex;
   align-items: center;
@@ -1183,11 +1268,77 @@
   margin-bottom: 10px;
 }
 
+.nexis-app .ai-generated-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.nexis-app .ai-generated-row .ai-generated {
+  margin-bottom: 0;
+}
+
+.nexis-app .ai-refresh {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-label);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.nexis-app .ai-refresh:hover {
+  color: var(--teal);
+  background: #f5f8fa;
+}
+
+.nexis-app .ai-refresh svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+}
+
 .nexis-app .ai-body {
   font-size: 13px;
   line-height: 1.5;
   color: var(--text);
   margin-bottom: 12px;
+}
+
+.nexis-app .ai-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nexis-app .feedback {
+  display: flex;
+  gap: 4px;
+}
+
+.nexis-app .feedback button {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #fff;
+  display: grid;
+  place-items: center;
+  color: var(--text-label);
+  cursor: pointer;
+}
+
+.nexis-app .feedback button:hover {
+  border-color: var(--teal);
+  color: var(--teal);
 }
 
 .nexis-app .ask-btn {
@@ -1241,6 +1392,19 @@
   font-size: 13px;
   font-weight: 700;
   color: var(--text);
+}
+
+.nexis-app .related .add-link {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nexis-app .related .add-link:hover {
+  color: var(--teal-hover);
+  text-decoration: underline;
 }
 
 .nexis-app .related-blurb {
@@ -2173,16 +2337,80 @@
   color: #fff;
 }
 
-/* Comps / CMA workspace */
+/* Comps / CMA workspace — Option A: Classic (default). Option B: add .nexis-cma-page--premium */
 .nexis-app .nexis-cma-page {
   max-width: 1280px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
+}
+
+.nexis-app .nexis-cma-style-toggle {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 4px 4px 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input);
+  background: var(--inactive-tab-bg);
+}
+
+.nexis-app .nexis-cma-style-toggle-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-label);
+  margin-right: 2px;
+}
+
+.nexis-app .nexis-cma-style-opt {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-label);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.nexis-app .nexis-cma-style-opt:hover {
+  color: var(--text-slate);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.nexis-app .nexis-cma-style-opt.active {
+  color: var(--text-slate);
+  background: var(--panel-white);
+  box-shadow: 0 1px 2px rgba(45, 62, 80, 0.08);
+}
+
+.nexis-app .nexis-cma-hero-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 720px) {
+  .nexis-app .nexis-cma-hero-toolbar {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
 }
 
 .nexis-app .nexis-cma-hero {
-  margin-bottom: 2px;
+  margin: 0 0 6px;
+  padding-top: 6px;
+  padding-bottom: 8px;
 }
 
 .nexis-app .nexis-cma-hero-top {
@@ -2190,7 +2418,7 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px 20px;
+  gap: 20px 24px;
 }
 
 .nexis-app .nexis-cma-hero-titles {
@@ -2203,7 +2431,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 12px;
-  margin-bottom: 8px;
+  margin-bottom: 14px;
 }
 
 .nexis-app .nexis-cma-title {
@@ -2212,7 +2440,7 @@
   font-weight: 700;
   color: var(--text-slate);
   letter-spacing: -0.03em;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
 .nexis-app .nexis-cma-pill {
@@ -2229,17 +2457,17 @@
 }
 
 .nexis-app .nexis-cma-property-line {
-  margin: 0 0 6px;
+  margin: 0 0 10px;
   font-size: 15px;
   font-weight: 600;
   color: var(--text-slate);
-  line-height: 1.35;
+  line-height: 1.45;
 }
 
 .nexis-app .nexis-cma-client-line {
   margin: 0;
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.55;
   max-width: 52rem;
 }
 
@@ -2249,9 +2477,11 @@
 }
 
 .nexis-app .nexis-cma-hero-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
   gap: 10px;
   flex-shrink: 0;
 }
@@ -2260,30 +2490,43 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 16px;
-  font-size: 13px;
+  padding: 6px 12px;
+  font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: #0f172a;
-  border: 1px solid rgba(15, 23, 42, 0.4);
+  background: linear-gradient(165deg, #4a6680 0%, #3d5670 45%, #33475b 100%);
+  border: 1px solid rgba(51, 71, 91, 0.45);
   border-radius: 999px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 1px 2px rgba(45, 62, 80, 0.12);
 }
 
 .nexis-app .nexis-cma-btn-ink:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.05);
 }
 
 .nexis-app .nexis-cma-link-back {
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  font-size: 12px;
   font-weight: 600;
-  color: var(--teal);
+  color: var(--text-slate);
+  background: var(--panel-white);
+  border: 1px solid var(--border-input);
+  border-radius: 999px;
   text-decoration: none;
+  white-space: nowrap;
+  transition:
+    border-color 0.12s ease,
+    color 0.12s ease,
+    background 0.12s ease;
 }
 
 .nexis-app .nexis-cma-link-back:hover {
-  color: var(--teal-hover);
-  text-decoration: underline;
+  border-color: var(--teal);
+  color: var(--teal);
+  background: #f0fbfc;
 }
 
 .nexis-app .nexis-cma-two-col {
@@ -2300,6 +2543,7 @@
 }
 
 .nexis-app .nexis-cma-card {
+  position: relative;
   background: var(--panel-white);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -2314,7 +2558,51 @@
 
 .nexis-app .nexis-cma-table-card-head {
   margin-bottom: 0;
-  padding-bottom: 12px;
+  padding-bottom: 18px;
+}
+
+.nexis-app .nexis-cma-table-card-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.nexis-app .nexis-cma-table-card-title {
+  margin: 0;
+  line-height: 1.35;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.nexis-app .nexis-cma-export-btn {
+  flex-shrink: 0;
+  margin-top: 1px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-slate);
+  background: var(--panel-white);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  transition:
+    border-color 0.12s ease,
+    color 0.12s ease,
+    background 0.12s ease;
+}
+
+.nexis-app .nexis-cma-export-btn:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: #f0fbfc;
+}
+
+.nexis-app .nexis-cma-table-card-head .nexis-cma-card-sub {
+  line-height: 1.5;
+  margin: 0;
 }
 
 .nexis-app .nexis-cma-card-title {
@@ -2350,6 +2638,7 @@
   margin: 0;
   font-size: 12px;
   font-weight: 600;
+  color: var(--text-label);
 }
 
 .nexis-app .nexis-cma-snippet-box {
@@ -2363,19 +2652,22 @@
   font-size: 13px;
   font-weight: 700;
   color: var(--text-slate);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .nexis-app .nexis-cma-snippet-list {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 1.35rem;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--text);
+  list-style-type: disc;
+  list-style-position: outside;
 }
 
 .nexis-app .nexis-cma-snippet-list li {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  display: list-item;
 }
 
 .nexis-app .nexis-cma-snippet-list li:last-child {
@@ -2383,11 +2675,12 @@
 }
 
 .nexis-app .nexis-cma-table-card {
+  position: relative;
   background: var(--panel-white);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
-  padding: 16px 0 0;
+  padding: 20px 0 0;
   overflow: hidden;
 }
 
@@ -2397,6 +2690,7 @@
 
 .nexis-app .nexis-cma-table-wrap {
   overflow-x: auto;
+  margin-top: 2px;
 }
 
 .nexis-app .nexis-cma-table {
@@ -2407,21 +2701,29 @@
 
 .nexis-app .nexis-cma-table th,
 .nexis-app .nexis-cma-table td {
-  border: 1px solid var(--border);
-  padding: 10px 12px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 11px 14px;
   text-align: left;
   vertical-align: top;
 }
 
 .nexis-app .nexis-cma-table th {
-  background: var(--inactive-tab-bg);
+  background: transparent;
   font-weight: 700;
   color: var(--text-slate);
   white-space: nowrap;
+  padding-top: 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nexis-app .nexis-cma-table tbody tr:nth-child(odd) td {
+  background: transparent;
 }
 
 .nexis-app .nexis-cma-table tbody tr:nth-child(even) td {
-  background: #fafcfd;
+  background: transparent;
 }
 
 .nexis-app .nexis-cma-table-price {
@@ -2440,9 +2742,17 @@
 }
 
 .nexis-app .nexis-cma-table tfoot td {
-  background: var(--inactive-tab-bg);
   font-weight: 700;
-  border-top-width: 2px;
+  border-bottom: none;
+  border-top: 1px solid var(--border-input);
+  padding-top: 12px;
+  padding-bottom: 8px;
+}
+
+.nexis-app .nexis-cma-table-foot-row td {
+  background: #f4f7fb;
+  border-top: 1px solid var(--border-input);
+  box-shadow: none;
 }
 
 .nexis-app .nexis-cma-table-foot-label {
@@ -2454,8 +2764,2387 @@
   font-variant-numeric: tabular-nums;
 }
 
-.nexis-app .nexis-cma-table-toolbar {
-  padding: 12px 18px 16px;
-  border-top: 1px solid var(--border);
+/* Option B: Tinted / premium CMA shell */
+.nexis-app .nexis-cma-page.nexis-cma-page--premium {
+  --cma-teal-soft: rgba(0, 164, 189, 0.1);
+  --cma-teal-edge: rgba(0, 164, 189, 0.22);
+  --cma-teal-ink: #156c7d;
+  --cma-shadow-soft: 0 1px 2px rgba(45, 62, 80, 0.05), 0 10px 28px rgba(45, 62, 80, 0.06);
+
+  gap: 22px;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-hero {
+  position: relative;
+  padding-top: 8px;
+  padding-bottom: 12px;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(280px, 100%);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--teal) 0%, rgba(0, 164, 189, 0.2) 55%, transparent 100%);
+  opacity: 0.85;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-pill {
+  padding: 4px 11px;
+  color: #3a5670;
+  background: linear-gradient(180deg, #fbfdfe 0%, #eef6f8 100%);
+  border-color: var(--cma-teal-edge);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-property-line {
+  padding-left: 12px;
+  border-left: 3px solid var(--teal);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-btn-ink {
+  padding: 6px 14px;
+  background: linear-gradient(165deg, #4f6d86 0%, #3e5166 48%, #33475b 100%);
+  border-color: rgba(51, 71, 91, 0.5);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 2px 6px rgba(45, 62, 80, 0.16);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-btn-ink:hover {
+  filter: brightness(1.05);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.16) inset,
+    0 4px 12px rgba(45, 62, 80, 0.18);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-card {
+  box-shadow: var(--cma-shadow-soft);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-card--tint-warm {
+  background: linear-gradient(168deg, #ffffff 0%, #fffdfb 38%, #fdf8f5 100%);
+  border-color: rgba(232, 66, 32, 0.16);
+  box-shadow: var(--cma-shadow-soft);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-card--tint-warm::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(255, 122, 89, 0.55) 0%, rgba(232, 66, 32, 0.25) 45%, transparent 92%);
+  pointer-events: none;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-card--tint-cool {
+  background: linear-gradient(168deg, #ffffff 0%, #fafcfd 40%, #f2f9fa 100%);
+  border-color: var(--cma-teal-edge);
+  box-shadow: var(--cma-shadow-soft);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-card--tint-cool::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(0, 164, 189, 0.55) 0%, rgba(0, 164, 189, 0.2) 50%, transparent 92%);
+  pointer-events: none;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-band {
+  margin-bottom: 12px;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--cma-teal-soft) 0%, rgba(0, 164, 189, 0.03) 55%, rgba(255, 255, 255, 0.6) 100%);
+  border: 1px solid rgba(0, 164, 189, 0.14);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) inset;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-card-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 164, 189, 0.1);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-snippet-box {
+  border-color: rgba(0, 164, 189, 0.16);
+  background: linear-gradient(180deg, #ffffff 0%, #f5fafb 55%, #eef6f8 100%);
+  padding: 13px 15px 15px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-snippet-box-title {
+  letter-spacing: -0.01em;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-snippet-list li::marker {
+  color: var(--teal);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-table-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfcfd 100%);
+  box-shadow: var(--cma-shadow-soft);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-table-card--elevated::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal) 0%, rgba(0, 164, 189, 0.25) 40%, rgba(45, 62, 80, 0.12) 100%);
+  pointer-events: none;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-table th {
+  background: linear-gradient(180deg, #fbfcfd 0%, #f3f6f9 100%);
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 164, 189, 0.12);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-table tbody tr:nth-child(odd) td {
+  background: rgba(45, 62, 80, 0.025);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-table-price {
+  color: var(--cma-teal-ink);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-table-foot-row td {
+  background: linear-gradient(90deg, #e8f4f6 0%, #eef2f7 55%, #f0f4f8 100%);
+  border-top: 1px solid rgba(0, 164, 189, 0.18);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) inset;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-table-foot-label {
+  color: #3a5166;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--premium .nexis-cma-style-opt.active {
+  border: 1px solid rgba(0, 164, 189, 0.28);
+  color: #1a5f6e;
+}
+
+/* Option C: Nav-harmonized blue (single cool family — blends with sidebar #2d3e50) */
+.nexis-app .nexis-cma-page.nexis-cma-page--blue {
+  --cma-blue-soft: rgba(45, 62, 80, 0.09);
+  --cma-blue-edge: rgba(45, 62, 80, 0.22);
+  --cma-blue-ink: #2d4a63;
+  --cma-shadow-soft: 0 1px 2px rgba(45, 62, 80, 0.05), 0 10px 28px rgba(45, 62, 80, 0.06);
+
+  gap: 22px;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-hero {
+  position: relative;
+  padding-top: 8px;
+  padding-bottom: 12px;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(280px, 100%);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #3e5166 0%, rgba(62, 81, 102, 0.35) 50%, rgba(0, 164, 189, 0.2) 100%);
+  opacity: 0.9;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-pill {
+  padding: 4px 11px;
+  color: #3d5166;
+  background: linear-gradient(180deg, #fcfdfe 0%, #eef2f7 100%);
+  border-color: var(--cma-blue-edge);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.88) inset;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-property-line {
+  padding-left: 12px;
+  border-left: 3px solid #3e5166;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-btn-ink {
+  padding: 6px 14px;
+  background: linear-gradient(165deg, #5a7892 0%, #4a6680 45%, #3e5166 100%);
+  border-color: rgba(45, 62, 80, 0.42);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 2px 6px rgba(45, 62, 80, 0.16);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-btn-ink:hover {
+  filter: brightness(1.05);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 4px 12px rgba(45, 62, 80, 0.18);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-card {
+  box-shadow: var(--cma-shadow-soft);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-card--tint-blue {
+  background: linear-gradient(168deg, #ffffff 0%, #f7f9fc 42%, #eef2f7 100%);
+  border-color: rgba(45, 62, 80, 0.18);
+  box-shadow: var(--cma-shadow-soft);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-card--tint-blue::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #3e5166 0%, rgba(45, 62, 80, 0.35) 45%, rgba(0, 164, 189, 0.22) 100%);
+  pointer-events: none;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-band {
+  margin-bottom: 12px;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--cma-blue-soft) 0%, rgba(45, 62, 80, 0.04) 50%, rgba(255, 255, 255, 0.65) 100%);
+  border: 1px solid rgba(45, 62, 80, 0.14);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.78) inset;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-card-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(45, 62, 80, 0.12);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-snippet-box {
+  border-color: rgba(45, 62, 80, 0.16);
+  background: linear-gradient(180deg, #ffffff 0%, #f6f8fb 55%, #edf1f7 100%);
+  padding: 13px 15px 15px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.92) inset;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-snippet-box-title {
+  letter-spacing: -0.01em;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-snippet-list li::marker {
+  color: #516f8f;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-table-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f9fafc 100%);
+  box-shadow: var(--cma-shadow-soft);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-table-card--elevated::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2d3e50 0%, #3e5166 38%, rgba(0, 164, 189, 0.35) 100%);
+  pointer-events: none;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-table th {
+  background: linear-gradient(180deg, #fbfcfd 0%, #eceff4 100%);
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(45, 62, 80, 0.14);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-table tbody tr:nth-child(odd) td {
+  background: rgba(45, 62, 80, 0.035);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-table-price {
+  color: var(--cma-blue-ink);
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-table-foot-row td {
+  background: linear-gradient(90deg, #e4eaf2 0%, #e8edf4 50%, #eceff4 100%);
+  border-top: 1px solid rgba(45, 62, 80, 0.2);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-table-foot-label {
+  color: #3d5166;
+}
+
+.nexis-app .nexis-cma-page.nexis-cma-page--blue .nexis-cma-style-opt.active {
+  border: 1px solid rgba(45, 62, 80, 0.32);
+  color: #2d3e50;
+}
+
+/* --- Lead workspace (person + activity + rail) --- */
+.nexis-app .nexis-lead-ws {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.95fr) minmax(320px, 1.55fr) minmax(260px, 0.95fr);
+  gap: 16px;
+  align-items: start;
+  max-width: 1320px;
+}
+
+@media (max-width: 1100px) {
+  .nexis-app .nexis-lead-ws {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nexis-app .nexis-lead-ws__col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.nexis-app .nexis-lead-ws__crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.nexis-app .nexis-lead-ws__crumb-link {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nexis-app .nexis-lead-ws__crumb-link:hover {
+  text-decoration: underline;
+}
+
+.nexis-app .nexis-lead-ws__crumb-sep {
+  color: var(--text-label);
+  opacity: 0.7;
+}
+
+.nexis-app .nexis-lead-ws__crumb-current {
+  color: var(--text-slate);
+  font-weight: 500;
+}
+
+.nexis-app .nexis-lead-ws__pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.nexis-app .nexis-lead-ws__pager-nav {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.nexis-app .nexis-lead-ws__pager-btn {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid var(--border-input);
   background: var(--panel-white);
+  color: var(--text-slate);
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.nexis-app .nexis-lead-ws__pager-btn:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.nexis-app .nexis-lead-ws__pager-btn--off {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.nexis-app .nexis-lead-ws__card {
+  background: var(--panel-white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  padding: 14px 16px 16px;
+}
+
+.nexis-app .nexis-lead-ws__card--stretch {
+  flex: 1;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 14px;
+}
+
+.nexis-app .nexis-lead-ws__card--profile {
+  padding: 0;
+  overflow: hidden;
+}
+
+.nexis-app .nexis-lead-ws__card--ai {
+  background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 55%, #eef2f7 100%);
+  border-color: rgba(45, 62, 80, 0.1);
+}
+
+.nexis-app .nexis-lead-ws__card-head {
+  margin-bottom: 10px;
+}
+
+.nexis-app .nexis-lead-ws__card-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-slate);
+  letter-spacing: -0.01em;
+}
+
+.nexis-app .nexis-lead-ws__card-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.nexis-app .nexis-lead-ws__profile-head {
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nexis-app .nexis-lead-ws__identity {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.nexis-app .nexis-lead-ws__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #33475b 0%, #253545 100%);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.nexis-app .nexis-lead-ws__identity-text {
+  min-width: 0;
+}
+
+.nexis-app .nexis-lead-ws__name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.nexis-app .nexis-lead-ws__title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--text-slate);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.nexis-app .nexis-lead-ws__badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--teal);
+  background: rgba(0, 164, 189, 0.1);
+  border: 1px solid rgba(0, 164, 189, 0.22);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.nexis-app .nexis-lead-ws__company {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.nexis-app .nexis-lead-ws__source {
+  margin: 2px 0 0;
+  font-size: 12px;
+}
+
+.nexis-app .nexis-lead-ws__quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.nexis-app .nexis-lead-ws__qa {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--qa-ring);
+  background: var(--qa-circle-bg);
+  color: var(--text-slate);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    border-color 0.12s ease,
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.nexis-app .nexis-lead-ws__qa:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: #fff;
+}
+
+.nexis-app .nexis-lead-ws__qa svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.nexis-app .nexis-lead-ws__contact-block {
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nexis-app .nexis-lead-ws__contact-row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 8px;
+  font-size: 13px;
+  align-items: start;
+}
+
+.nexis-app .nexis-lead-ws__contact-value {
+  color: var(--text-slate);
+  word-break: break-word;
+}
+
+.nexis-app .nexis-lead-ws__contact-value--with-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.nexis-app .nexis-lead-ws__email-text {
+  min-width: 0;
+}
+
+.nexis-app .nexis-lead-ws__prop-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nexis-app .nexis-lead-ws__prop-link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  row-gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fbfcfd;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color 0.12s ease,
+    background 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.nexis-app .nexis-lead-ws__prop-link:hover {
+  border-color: rgba(0, 164, 189, 0.35);
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(45, 62, 80, 0.06);
+}
+
+.nexis-app .nexis-lead-ws__prop-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-slate);
+  grid-column: 1;
+}
+
+.nexis-app .nexis-lead-ws__prop-meta {
+  font-size: 12px;
+  grid-column: 1;
+}
+
+.nexis-app .nexis-lead-ws__prop-chev {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: 14px;
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.nexis-app .nexis-lead-ws__empty {
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+
+.nexis-app .nexis-lead-ws__ghost-btn {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--teal);
+  background: transparent;
+  border: 1px dashed rgba(0, 164, 189, 0.35);
+  border-radius: 10px;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.nexis-app .nexis-lead-ws__dl {
+  margin: 0;
+}
+
+.nexis-app .nexis-lead-ws__dl-row {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 8px;
+  font-size: 13px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+}
+
+.nexis-app .nexis-lead-ws__dl-row:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.nexis-app .nexis-lead-ws__dl-row dt {
+  margin: 0;
+}
+
+.nexis-app .nexis-lead-ws__dl-row dd {
+  margin: 0;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-lead-ws__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nexis-app .nexis-lead-ws__tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin: -4px -4px 12px;
+  background: #f1f5f9;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.nexis-app .nexis-lead-ws__tab {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-label);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.nexis-app .nexis-lead-ws__tab--active {
+  background: #fff;
+  color: var(--text-slate);
+  box-shadow: 0 1px 3px rgba(45, 62, 80, 0.08);
+}
+
+.nexis-app .nexis-lead-ws__tab-count {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  background: rgba(0, 164, 189, 0.12);
+  color: var(--teal);
+}
+
+.nexis-app .nexis-lead-ws__panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nexis-app .nexis-lead-ws__panel-toolbar {
+  margin-bottom: 12px;
+}
+
+.nexis-app .nexis-lead-ws__search {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 13px;
+  border: 1px solid var(--border-input);
+  border-radius: 10px;
+  background: #fbfcfd;
+}
+
+.nexis-app .nexis-lead-ws__panel-intro {
+  margin: 0 0 12px;
+  font-size: 12px;
+}
+
+.nexis-app .nexis-lead-ws__timeline {
+  flex: 1;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.nexis-app .nexis-lead-ws__month-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-slate);
+  margin-bottom: 10px;
+}
+
+.nexis-app .nexis-lead-ws__tl-item {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.nexis-app .nexis-lead-ws__tl-item:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.nexis-app .nexis-lead-ws__tl-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.nexis-app .nexis-lead-ws__tl-body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-lead-ws__task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nexis-app .nexis-lead-ws__task-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.nexis-app .nexis-lead-ws__task-row:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.nexis-app .nexis-lead-ws__task-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-lead-ws__task-check {
+  margin-top: 3px;
+  accent-color: var(--teal);
+}
+
+.nexis-app .nexis-lead-ws__task-done {
+  text-decoration: line-through;
+  color: var(--text-label);
+}
+
+.nexis-app .nexis-lead-ws__task-due {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.nexis-app .nexis-lead-ws__compose {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nexis-app .nexis-lead-ws__compose-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nexis-app .nexis-lead-ws__textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  border: 1px solid var(--border-input);
+  border-radius: 10px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 72px;
+  background: #fbfcfd;
+}
+
+.nexis-app .nexis-lead-ws__textarea:focus {
+  outline: 2px solid rgba(0, 164, 189, 0.25);
+  outline-offset: 1px;
+}
+
+.nexis-app .nexis-lead-ws__primary-btn {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--teal);
+  border: none;
+  border-radius: 10px;
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.nexis-app .nexis-lead-ws__pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nexis-app .nexis-lead-ws__pipe-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.nexis-app .nexis-lead-ws__pipe-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+  background: var(--teal);
+  box-shadow: 0 0 0 3px rgba(0, 164, 189, 0.2);
+}
+
+.nexis-app .nexis-lead-ws__pipe-dot--muted {
+  background: #cbd5e1;
+  box-shadow: none;
+}
+
+.nexis-app .nexis-lead-ws__pipe-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-lead-ws__pipe-meta {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.nexis-app .nexis-lead-ws__reminder {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nexis-app .nexis-lead-ws__reminder-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-label);
+}
+
+.nexis-app .nexis-lead-ws__drafts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nexis-app .nexis-lead-ws__draft {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fbfcfd;
+}
+
+.nexis-app .nexis-lead-ws__draft-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.nexis-app .nexis-lead-ws__draft-body {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-slate);
+  white-space: pre-wrap;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.nexis-app .nexis-lead-ws__ai-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.nexis-app .nexis-lead-ws__ai-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.nexis-app .nexis-lead-ws__ai-body {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-slate);
+}
+
+/* --- /crm: Emma Reed record (iframe); Dev-V4 ?embed=1 hides duplicate hub chrome --- */
+
+.nexis-app .main:has(.nexis-crm-record-host) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: var(--page-bg);
+}
+
+.nexis-app .nexis-crm-record-host {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nexis-app .nexis-crm-record-iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  display: block;
+  background: var(--page-bg);
+}
+
+/* --- Property interest: rail hierarchy + suite workspace --- */
+
+.nexis-app .nexis-prop-int {
+  max-width: 1400px;
+}
+
+.nexis-app .nexis-prop-int__split {
+  display: grid;
+  /* Narrow listing rail — cards match reference width; hero image follows card width. */
+  grid-template-columns: minmax(252px, 292px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+  background: transparent;
+  min-height: min(720px, calc(100dvh - 120px));
+}
+
+@media (max-width: 960px) {
+  .nexis-app .nexis-prop-int__split {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .nexis-app .nexis-prop-int__rail {
+    padding: 0 0 12px;
+  }
+
+  .nexis-app .nexis-prop-int__main {
+    margin-top: 0;
+  }
+}
+
+.nexis-app .nexis-prop-int__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 8px 0 0;
+  background: transparent;
+  border: none;
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+}
+
+.nexis-app .nexis-prop-int__rail-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--panel-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.nexis-app .nexis-prop-int__properties-top {
+  padding: 8px 8px 0;
+  flex-shrink: 0;
+}
+
+.nexis-app .nexis-prop-int__properties-h {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 0 6px;
+  margin: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+}
+
+.nexis-app .nexis-prop-int__properties-h-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-prop-int__properties-h .chev {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+
+.nexis-app .nexis-prop-int__properties-search {
+  margin-bottom: 8px;
+  height: 30px;
+}
+
+.nexis-app .nexis-prop-int__listing-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 6px 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nexis-app .nexis-prop-int__listing-empty {
+  margin: 0 6px 12px;
+  font-size: 11px;
+}
+
+.nexis-app .nexis-prop-int__listing-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0;
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  background: var(--panel-white);
+  box-shadow: 0 1px 2px rgba(45, 62, 80, 0.05);
+  cursor: pointer;
+  overflow: visible;
+  font: inherit;
+  color: inherit;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.nexis-app .nexis-prop-int__listing-card:focus {
+  outline: none;
+}
+
+.nexis-app .nexis-prop-int__listing-card:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.nexis-app .nexis-prop-int__listing-card:hover {
+  border-color: rgba(0, 164, 189, 0.35);
+}
+
+.nexis-app .nexis-prop-int__listing-card--active {
+  background: #e8f4f8;
+  border-color: rgba(0, 164, 189, 0.25);
+  box-shadow: inset 4px 0 0 0 var(--teal);
+}
+
+.nexis-app .nexis-prop-int__listing-photo {
+  position: relative;
+  /* Short hero strip only — card height comes mostly from text; image scales to this fixed band. */
+  width: 100%;
+  height: 80px;
+  max-height: 80px;
+  min-height: 80px;
+  background: linear-gradient(135deg, #dce6ef 0%, #9fb4c9 100%);
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+}
+
+.nexis-app .nexis-prop-int__listing-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+
+.nexis-app .nexis-prop-int__listing-photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.nexis-app .nexis-prop-int__listing-photo-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.nexis-app .nexis-prop-int__listing-caption-wrap {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  right: 26px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.nexis-app .nexis-prop-int__listing-caption {
+  display: inline-block;
+  max-width: 100%;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  padding: 3px 5px;
+  border-radius: 3px;
+  color: #fff;
+  background: rgba(30, 41, 59, 0.88);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.nexis-app .nexis-prop-int__listing-fav {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  margin: 0;
+  background: none;
+  color: #fff;
+  box-shadow: none;
+  z-index: 2;
+  cursor: pointer;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.55));
+  transition:
+    color 0.12s ease,
+    transform 0.12s ease,
+    filter 0.12s ease;
+}
+
+.nexis-app .nexis-prop-int__listing-fav:hover {
+  color: #fff;
+  transform: scale(1.06);
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.65));
+}
+
+.nexis-app .nexis-prop-int__listing-fav[aria-pressed="true"] {
+  color: var(--teal);
+  filter: drop-shadow(0 0 4px rgb(0 164 189 / 0.55));
+}
+
+.nexis-app .nexis-prop-int__listing-fav .nexis-prop-int__heart-svg {
+  display: block;
+}
+
+.nexis-app .nexis-prop-int__listing-dots {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 3px;
+  z-index: 1;
+}
+
+.nexis-app .nexis-prop-int__listing-dot {
+  width: 4px;
+  height: 4px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.nexis-app .nexis-prop-int__listing-dot--on {
+  background: #fff;
+  transform: scale(1.15);
+}
+
+.nexis-app .nexis-prop-int__listing-body {
+  box-sizing: border-box;
+  padding: 5px 6px 6px;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nexis-app .nexis-prop-int__listing-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  flex: 0 0 auto;
+  margin: 0;
+  min-height: 0;
+}
+
+.nexis-app .nexis-prop-int__listing-price {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-slate);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.nexis-app .nexis-prop-int__listing-menu {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: #2563eb;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.nexis-app .nexis-prop-int__listing-menu:hover {
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.nexis-app .nexis-prop-int__listing-specs {
+  flex: 0 0 auto;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #64748b;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nexis-app .nexis-prop-int__listing-addr {
+  flex: 0 1 auto;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #64748b;
+  margin: 0;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.nexis-app .nexis-prop-int__rail-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 8px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input);
+  background: var(--panel-white);
+  box-shadow: 0 1px 2px rgba(45, 62, 80, 0.05);
+}
+
+.nexis-app .nexis-prop-int__rail-search-icon {
+  color: var(--text-label);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.nexis-app .nexis-prop-int__rail-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-prop-int__rail-search input::placeholder {
+  color: #94a3b8;
+}
+
+.nexis-app .nexis-prop-int__prop-list-block {
+  margin-bottom: 12px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nexis-app .nexis-prop-int__prop-list-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-slate);
+  padding: 2px 0 10px;
+  margin: 0;
+}
+
+.nexis-app .nexis-prop-int__prop-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.nexis-app .nexis-prop-int__prop-list-item-wrap {
+  border-bottom: 1px solid var(--border);
+}
+
+.nexis-app .nexis-prop-int__prop-list-item-wrap:last-child {
+  border-bottom: none;
+}
+
+.nexis-app .nexis-prop-int__prop-list-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 4px 10px 2px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-slate);
+  font-family: inherit;
+  line-height: 1.35;
+  transition: background-color 0.12s ease;
+}
+
+.nexis-app .nexis-prop-int__prop-list-item:hover {
+  background: var(--inactive-tab-bg);
+}
+
+.nexis-app .nexis-prop-int__prop-list-item--active {
+  background: var(--inactive-tab-bg);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--teal);
+}
+
+.nexis-app .nexis-prop-int__prop-list-item--active .nexis-prop-int__prop-list-line1 {
+  font-weight: 700;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-prop-int__prop-list-line1 {
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.nexis-app .nexis-prop-int__prop-list-line2 {
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 400;
+}
+
+.nexis-app .nexis-prop-int__prop-list-empty {
+  margin: 6px 0 0;
+  font-size: 12px;
+  padding: 0;
+}
+
+.nexis-app .nexis-prop-int__icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-label);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.nexis-app .nexis-prop-int__icon-btn:hover {
+  background: rgba(0, 164, 189, 0.08);
+  color: var(--teal);
+}
+
+.nexis-app .nexis-prop-int__chev {
+  transition: transform 0.18s ease;
+  color: var(--text-label);
+}
+
+.nexis-app .nexis-prop-int__chev--open {
+  transform: rotate(90deg);
+}
+
+.nexis-app .nexis-prop-int__units-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  margin-bottom: 6px;
+}
+
+.nexis-app .nexis-prop-int__units-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-prop-int__units-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nexis-app .nexis-prop-int__prop-label {
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.nexis-app .nexis-prop-int__unit-filter {
+  margin-bottom: 8px;
+}
+
+.nexis-app .nexis-prop-int__unit-filter input {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input);
+  background: var(--panel-white);
+  color: var(--text-slate);
+  outline: none;
+}
+
+.nexis-app .nexis-prop-int__unit-filter input::placeholder {
+  color: #94a3b8;
+}
+
+.nexis-app .nexis-prop-int__unit-filter input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 2px rgba(0, 164, 189, 0.12);
+}
+
+.nexis-app .nexis-prop-int__unit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  overflow-y: auto;
+  max-height: 280px;
+  padding-right: 2px;
+}
+
+.nexis-app .nexis-prop-int__unit-card {
+  text-align: left;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input);
+  background: var(--panel-white);
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(45, 62, 80, 0.05);
+  transition:
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.nexis-app .nexis-prop-int__unit-card:hover {
+  border-color: var(--teal);
+}
+
+.nexis-app .nexis-prop-int__unit-card--active {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 1px rgba(0, 164, 189, 0.35);
+}
+
+.nexis-app .nexis-prop-int__unit-thumb {
+  height: 44px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #dce6ef 0%, #b8c9d9 45%, #8fa3b5 100%);
+}
+
+.nexis-app .nexis-prop-int__unit-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nexis-app .nexis-prop-int__unit-meta {
+  padding: 6px 8px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nexis-app .nexis-prop-int__unit-id {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-prop-int__unit-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-label);
+}
+
+.nexis-app .nexis-prop-int__unit-icons svg {
+  flex-shrink: 0;
+}
+
+.nexis-app .nexis-prop-int__main {
+  padding: 16px 18px 20px;
+  background: var(--panel-white);
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.nexis-app .nexis-prop-int__hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 4px;
+}
+
+.nexis-app .nexis-prop-int__hero-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(145deg, var(--teal) 0%, #2d3e50 100%);
+  box-shadow: var(--shadow-card);
+}
+
+.nexis-app .nexis-prop-int__hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.nexis-app .nexis-prop-int__hero-title {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-slate);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.nexis-app .nexis-prop-int__hero-sub {
+  margin: 0;
+  font-size: 13px;
+}
+
+.nexis-app .nexis-prop-int__hero-menu {
+  align-self: flex-start;
+}
+
+.nexis-app .nexis-prop-int__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin: 12px 0 16px;
+}
+
+.nexis-app .nexis-prop-int__tab {
+  position: relative;
+  padding: 10px 14px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-label);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nexis-app .nexis-prop-int__tab:hover {
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-prop-int__tab--active {
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-prop-int__tab--active::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: var(--teal);
+}
+
+.nexis-app .nexis-prop-int__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.95fr);
+  grid-template-rows: auto auto;
+  gap: var(--card-gap, 14px);
+  align-items: stretch;
+}
+
+.nexis-app .nexis-prop-int__card--wide,
+.nexis-app .nexis-prop-int__card--tags {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.nexis-app .nexis-prop-int__card--wide .nexis-prop-int__prose {
+  flex: 1 1 auto;
+}
+
+.nexis-app .nexis-prop-int__card--tags .nexis-prop-int__tags {
+  flex: 1 1 auto;
+  align-content: flex-start;
+}
+
+@media (max-width: 1100px) {
+  .nexis-app .nexis-prop-int__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nexis-app .nexis-prop-int__card {
+  background: var(--panel-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 0;
+  overflow: hidden;
+}
+
+.nexis-app .nexis-prop-int__card--details {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+}
+
+.nexis-app .nexis-prop-int__carousel {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  min-width: 0;
+}
+
+.nexis-app .nexis-prop-int__card--wide {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.nexis-app .nexis-prop-int__card--tags {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+@media (max-width: 1100px) {
+  .nexis-app .nexis-prop-int__card--details,
+  .nexis-app .nexis-prop-int__carousel,
+  .nexis-app .nexis-prop-int__card--wide,
+  .nexis-app .nexis-prop-int__card--tags {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+.nexis-app .nexis-prop-int__card-h {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-slate);
+  background: #fbfcfd;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  text-align: left;
+}
+
+.nexis-app .nexis-prop-int__card-h--sub {
+  background: var(--panel-white);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-label);
+}
+
+.nexis-app .nexis-prop-int__card-h--static {
+  cursor: default;
+}
+
+.nexis-app .nexis-prop-int__detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  padding: 14px 14px 12px;
+}
+
+@media (max-width: 520px) {
+  .nexis-app .nexis-prop-int__detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nexis-app .nexis-prop-int__kv {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+}
+
+.nexis-app .nexis-prop-int__kv strong {
+  font-weight: 600;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-prop-int__checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding: 0 14px 14px;
+}
+
+.nexis-app .nexis-prop-int__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: default;
+}
+
+.nexis-app .nexis-prop-int__check input {
+  accent-color: var(--teal);
+  width: 16px;
+  height: 16px;
+}
+
+.nexis-app .nexis-prop-int__carousel-view {
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 200px;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  background: #eef2f6;
+  box-sizing: border-box;
+}
+
+.nexis-app .nexis-prop-int__carousel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.nexis-app .nexis-prop-int__carousel-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+}
+
+.nexis-app .nexis-prop-int__carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  flex-shrink: 0;
+  background: var(--panel-white);
+  border-top: 1px solid var(--border);
+}
+
+.nexis-app .nexis-prop-int__carousel-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input);
+  background: var(--inactive-tab-bg);
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-slate);
+  cursor: pointer;
+}
+
+.nexis-app .nexis-prop-int__carousel-arrow:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.nexis-app .nexis-prop-int__carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nexis-app .nexis-prop-int__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: #cbd6e2;
+  cursor: pointer;
+}
+
+.nexis-app .nexis-prop-int__dot--active {
+  background: var(--teal);
+  transform: scale(1.15);
+}
+
+.nexis-app .nexis-prop-int__prose {
+  margin: 0;
+  padding: 12px 14px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.nexis-app .nexis-prop-int__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px 14px;
+}
+
+.nexis-app .nexis-prop-int__tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-slate);
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-input);
+  background: linear-gradient(180deg, #fff 0%, #f5f8fa 100%);
+}
+
+.nexis-app .nexis-prop-int__placeholder {
+  padding: 20px 18px;
+}
+
+.nexis-app .nexis-prop-int__ph-title {
+  color: var(--text-slate);
+}
+
+.nexis-app .ai-badge svg {
+  width: 10px;
+  height: 10px;
+  fill: #fff;
+  stroke: none;
+}
+
+/* --- Contacts (CRM profile + activity) --- */
+
+.nexis-app .nexis-contacts__layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  gap: var(--card-gap, 14px);
+  align-items: start;
+  max-width: 1320px;
+}
+
+@media (max-width: 1024px) {
+  .nexis-app .nexis-contacts__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nexis-app .nexis-contacts__profile {
+  padding: 16px 18px 18px;
+}
+
+.nexis-app .nexis-contacts__breadcrumb {
+  font-size: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nexis-app .nexis-contacts__bc-sep {
+  opacity: 0.45;
+}
+
+.nexis-app .nexis-contacts__hero {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.nexis-app .nexis-contacts__avatar-wrap {
+  flex-shrink: 0;
+}
+
+.nexis-app .nexis-contacts__avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1px solid var(--border-input);
+  display: block;
+  background: #e2e8f0;
+}
+
+.nexis-app .nexis-contacts__name {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-contacts__company {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+.nexis-app .nexis-contacts__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-slate);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-input);
+  background: linear-gradient(180deg, #fff 0%, #f5f8fa 100%);
+}
+
+.nexis-app .nexis-contacts__badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.nexis-app .nexis-contacts__actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.nexis-app .nexis-contacts__icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border-input);
+  background: #fbfcfd;
+  color: var(--text-slate);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.nexis-app .nexis-contacts__icon-btn:hover {
+  border-color: rgba(0, 164, 189, 0.35);
+  color: var(--teal);
+}
+
+.nexis-app .nexis-contacts__section-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-contacts__section {
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+
+.nexis-app .nexis-contacts__section--meta {
+  margin-top: 16px;
+  padding-top: 14px;
+}
+
+.nexis-app .nexis-contacts__field {
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-contacts__label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.nexis-app .nexis-contacts__field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nexis-app .nexis-contacts__copy {
+  border: none;
+  background: none;
+  padding: 4px;
+  color: var(--text-label);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.nexis-app .nexis-contacts__copy:hover {
+  color: var(--teal);
+  background: rgba(0, 164, 189, 0.08);
+}
+
+.nexis-app .nexis-contacts__add-link {
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.nexis-app .nexis-contacts__meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+}
+
+@media (max-width: 520px) {
+  .nexis-app .nexis-contacts__meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nexis-app .nexis-contacts__meta-val {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-contacts__meta-val--with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nexis-app .nexis-contacts__g-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #4285f4;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.nexis-app .nexis-contacts__pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-slate);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  cursor: pointer;
+}
+
+.nexis-app .nexis-contacts__mini-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  color: #475569;
+}
+
+.nexis-app .nexis-contacts__panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nexis-app .nexis-contacts__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 0 4px;
+  background: #fbfcfd;
+}
+
+.nexis-app .nexis-contacts__tab {
+  position: relative;
+  border: none;
+  background: none;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-label);
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.nexis-app .nexis-contacts__tab:hover {
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-contacts__tab--active {
+  color: var(--text-slate);
+  font-weight: 700;
+}
+
+.nexis-app .nexis-contacts__tab--active::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--text-slate);
+}
+
+.nexis-app .nexis-contacts__tab-body {
+  padding: 16px 18px 18px;
+  flex: 1 1 auto;
+  min-height: 280px;
+}
+
+.nexis-app .nexis-contacts__emails-h {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-contacts__email-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nexis-app .nexis-contacts__email-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.nexis-app .nexis-contacts__email-item:last-child {
+  border-bottom: none;
+}
+
+.nexis-app .nexis-contacts__email-avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #e8eef4;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--border-input);
+}
+
+.nexis-app .nexis-contacts__email-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nexis-app .nexis-contacts__email-main {
+  min-width: 0;
+}
+
+.nexis-app .nexis-contacts__email-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.nexis-app .nexis-contacts__email-from {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-contacts__email-to {
+  font-size: 12px;
+}
+
+.nexis-app .nexis-contacts__email-subject {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-slate);
+  margin-bottom: 4px;
+}
+
+.nexis-app .nexis-contacts__email-preview {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.nexis-app .nexis-contacts__placeholder {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.nexis-app .nexis-contacts__ph-strong {
+  color: var(--text-slate);
 }
