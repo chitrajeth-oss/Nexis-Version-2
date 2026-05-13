@@ -1,46 +1,68 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
-import { channelLabel, getTopQueue } from "@/data/leads";
+import { NexisTodayDashboard } from "@/components/nexis/nexis-today-dashboard";
+import { NexisTodayHub } from "@/components/nexis/nexis-today-hub";
 
-export default function TodayPage() {
-  const queue = getTopQueue(10);
-  const now = Date.now();
+function todayQueueHref(plain: boolean) {
+  const p = new URLSearchParams();
+  if (plain) p.set("cards", "plain");
+  const q = p.toString();
+  return q ? `/today?${q}` : "/today";
+}
+
+function todayHubHref(plain: boolean) {
+  const p = new URLSearchParams();
+  p.set("view", "hub");
+  if (plain) p.set("cards", "plain");
+  return `/today?${p.toString()}`;
+}
+
+export default async function TodayPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string; cards?: string }>;
+}) {
+  const sp = await searchParams;
+  if (sp.view === "classic") {
+    const p = new URLSearchParams();
+    if (sp.cards === "plain") p.set("cards", "plain");
+    const q = p.toString();
+    redirect(q ? `/today?${q}` : "/today");
+  }
+
+  const hub = sp.view === "hub";
+  const queueCardsPlain = sp.cards === "plain";
 
   return (
     <div>
-      <div className="nexis-page-head">
-        <h2>Today</h2>
-        <p>Daily priority queue — top 10 by urgency and recency (V1 mock).</p>
+      <div className="nexis-filter-row" style={{ marginBottom: 12 }}>
+        <span className="muted" style={{ marginRight: 8 }}>
+          Today layout:
+        </span>
+        <Link href={todayQueueHref(queueCardsPlain)} className={`nexis-filter-link${!hub ? " active" : ""}`}>
+          Queue dashboard
+        </Link>
+        <Link href={todayHubHref(queueCardsPlain)} className={`nexis-filter-link${hub ? " active" : ""}`}>
+          Activity hub
+        </Link>
       </div>
 
-      <div className="nexis-content-col" style={{ maxWidth: 720 }}>
-        {queue.map((lead) => {
-          const last = lead.messages[lead.messages.length - 1];
-          const overdue = lead.reminderDue && lead.reminderDue.getTime() < now;
-          return (
-            <Link key={lead.id} href={`/lead/${lead.id}`} className="nexis-queue-row">
-              <div>
-                <div style={{ fontWeight: 700, color: "var(--text-slate)", marginBottom: 4 }}>{lead.name}</div>
-                <div className="nexis-queue-meta">{lead.lastMessage}</div>
-                <div className="nexis-queue-meta" style={{ marginTop: 6 }}>
-                  <span className={lead.urgency === "high" ? "nexis-pill nexis-pill-urgent" : "nexis-pill"}>{lead.urgency} urgency</span>
-                  <span className="nexis-pill">{lead.status}</span>
-                  {last && <span className="nexis-pill">{channelLabel(last.channel)}</span>}
-                  {overdue && <span className="nexis-pill nexis-pill-overdue">Overdue</span>}
-                </div>
-              </div>
-              <div style={{ textAlign: "right" }}>
-                <div className="muted" style={{ fontSize: 12 }}>
-                  {lead.lastMessageTime.toLocaleString()}
-                </div>
-                {lead.nextAction && (
-                  <div style={{ marginTop: 8, fontSize: 12, color: "var(--text-slate)", maxWidth: 200 }}>{lead.nextAction}</div>
-                )}
-              </div>
-            </Link>
-          );
-        })}
-      </div>
+      {!hub && (
+        <div className="nexis-filter-row" style={{ marginBottom: 12 }}>
+          <span className="muted" style={{ marginRight: 8 }}>
+            Queue cards:
+          </span>
+          <Link href="/today" className={`nexis-filter-link${!queueCardsPlain ? " active" : ""}`}>
+            Tinted
+          </Link>
+          <Link href="/today?cards=plain" className={`nexis-filter-link${queueCardsPlain ? " active" : ""}`}>
+            Plain white
+          </Link>
+        </div>
+      )}
+
+      {hub ? <NexisTodayHub /> : <NexisTodayDashboard queueCardsPlain={queueCardsPlain} />}
     </div>
   );
 }

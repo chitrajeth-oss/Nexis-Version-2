@@ -8,11 +8,28 @@ export interface Message {
 
 export type LeadStage = "new" | "active" | "follow-up" | "qualified";
 
+/** Saved homes / areas this person is tracking; opens Comps / CMA with context. */
+export interface LeadPropertyInterest {
+  id: string;
+  title: string;
+  line2?: string;
+}
+
+export interface LeadTodo {
+  id: string;
+  label: string;
+  due?: string;
+  done?: boolean;
+}
+
 export interface Lead {
   id: string;
   name: string;
   email: string;
   phone?: string;
+  /** Optional — shown on Lead workspace when set. */
+  address?: string;
+  company?: string;
   lastMessage: string;
   lastMessageTime: Date;
   urgency: "high" | "medium" | "low";
@@ -25,6 +42,9 @@ export interface Lead {
   notes?: string;
   aiSummary?: string;
   propertyInterest?: string;
+  /** When set, overrides single-string display with a short list + comps links. */
+  propertyInterests?: LeadPropertyInterest[];
+  tasks?: LeadTodo[];
   budgetHint?: string;
   timelineHint?: string;
   reminderLabel?: string;
@@ -60,6 +80,8 @@ export const mockLeads: Lead[] = [
     name: "John Smith",
     email: "john@example.com",
     phone: "+1 (415) 555-0101",
+    address: "San Francisco, CA",
+    company: "Amazon art Inc.",
     lastMessage: "What’s the asking price for the Ridge listing?",
     lastMessageTime: new Date(Date.now() - hours(2)),
     urgency: "high",
@@ -69,6 +91,16 @@ export const mockLeads: Lead[] = [
     tags: ["Buyer", "Hot"],
     nextAction: "Answer price question on email",
     propertyInterest: "Ridge Rd colonial",
+    propertyInterests: [
+      { id: "p1-1", title: "90 Ridge Rd", line2: "Active · ~$749k · tour interest" },
+      { id: "p1-2", title: "18 Harbor Ln", line2: "Townhome · under $700k" },
+      { id: "p1-3", title: "Ridge Rd pocket", line2: "Saved search · comps watch" },
+    ],
+    tasks: [
+      { id: "t1-1", label: "Answer Ridge listing price on email", due: "Today", done: false },
+      { id: "t1-2", label: "Send listing sheet + HOA snapshot", due: "Tomorrow", done: false },
+      { id: "t1-3", label: "Confirm tour window (Thu / Sat)", done: true },
+    ],
     budgetHint: "~$700k",
     timelineHint: "Tour this week",
     aiSummary:
@@ -96,6 +128,14 @@ export const mockLeads: Lead[] = [
     tags: ["Buyer", "Offer"],
     nextAction: "Prep offer worksheet + timeline",
     propertyInterest: "Downtown 2bd",
+    propertyInterests: [
+      { id: "p5-1", title: "Downtown 2bd (primary)", line2: "Offer conversation · same day" },
+      { id: "p5-2", title: "Transit-adjacent backup list", line2: "If primary slips" },
+    ],
+    tasks: [
+      { id: "t5-1", label: "Prep offer worksheet + timeline", due: "Today", done: false },
+      { id: "t5-2", label: "Confirm lender letter on file", due: "Today", done: false },
+    ],
     budgetHint: "Flexible over ask",
     timelineHint: "Offer today",
     aiSummary: "Strong buy signals; wants offer conversation same day. Keep on SMS for speed.",
@@ -120,6 +160,14 @@ export const mockLeads: Lead[] = [
     tags: ["Buyer"],
     nextAction: "Send HOA + floor plan PDF",
     propertyInterest: "Court St condo",
+    propertyInterests: [
+      { id: "p4-1", title: "5 Court St #2", line2: "Condo · HOA + pets thread" },
+      { id: "p4-2", title: "Court St building", line2: "Rules PDF pending" },
+    ],
+    tasks: [
+      { id: "t4-1", label: "Send floor plan + HOA fees", due: "Today", done: false },
+      { id: "t4-2", label: "Attach pet policy excerpt", due: "Today", done: false },
+    ],
     budgetHint: "$520–560k",
     timelineHint: "2–4 weeks",
     aiSummary: "Requests documents before second showing. WhatsApp preferred.",
@@ -247,6 +295,14 @@ export const mockLeads: Lead[] = [
     tags: ["Seller"],
     nextAction: "Deliver CMA PDF (mock)",
     propertyInterest: "Seller CMA",
+    propertyInterests: [
+      { id: "p9-1", title: "Hawthorne listing (CMA)", line2: "Seller workspace · spring list" },
+      { id: "p9-2", title: "Neighborhood roll-up", line2: "Supporting comps pack" },
+    ],
+    tasks: [
+      { id: "t9-1", label: "Deliver CMA PDF (mock)", due: "This week", done: false },
+      { id: "t9-2", label: "Walkthrough prep checklist", done: false },
+    ],
     aiSummary: "Seller-side follow-up; comps workspace is primary tool.",
     messages: [
       { id: "m9a", content: "Thinking about listing our place in spring.", timestamp: new Date(Date.now() - days(6)), from: "lead", channel: "email" },
@@ -287,6 +343,26 @@ export function getTopQueue(limit = 10): Lead[] {
 
 export function getLeadById(id: string): Lead | undefined {
   return mockLeads.find((l) => l.id === id);
+}
+
+/** Comps / CMA deep link with subject line; seller CMA demo uses Hawthorne workspace. */
+export function buildCompsHrefForLead(leadId: string, subject: string): string {
+  const params = new URLSearchParams();
+  params.set("subject", subject);
+  if (leadId === "9") {
+    params.set("workspace", "hawthorne");
+  }
+  return `/comps?${params.toString()}`;
+}
+
+export function leadPropertyList(lead: Lead): LeadPropertyInterest[] {
+  if (lead.propertyInterests?.length) {
+    return lead.propertyInterests;
+  }
+  if (lead.propertyInterest) {
+    return [{ id: "primary", title: lead.propertyInterest, line2: "Primary interest" }];
+  }
+  return [];
 }
 
 export function channelLabel(ch: Message["channel"]): string {

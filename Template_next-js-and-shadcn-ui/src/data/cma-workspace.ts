@@ -65,7 +65,7 @@ export const CMA_WORKSPACE_HAWTHORNE: CmaWorkspaceModel = {
   snippet: {
     title: "Client-ready CMA snippet",
     sub: "Copy/paste teaser block — expandable layout later.",
-    boxTitle: "Neighborhood recap",
+    boxTitle: "Neighbourhood recap",
     bullets: [
       "Hawthorne micro-pocket trades inside a disciplined $1.38m — $1.46m adjusted for condition + yard premiums band.",
       "Walkability + fenced yards command ~1–3% uplift vs trims lacking pet amenities.",

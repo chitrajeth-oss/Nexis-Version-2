@@ -154,7 +154,7 @@ export function NexisContactsWorkspace() {
           </div>
 
           <div className="nexis-contacts__section nexis-contacts__section--meta">
-            <div className="nexis-contacts__meta-grid">
+            <div className="nexis-contacts__meta-stack">
               <div>
                 <div className="nexis-contacts__label muted">Date created</div>
                 <div className="nexis-contacts__meta-val">{MOCK_CONTACT.created}</div>

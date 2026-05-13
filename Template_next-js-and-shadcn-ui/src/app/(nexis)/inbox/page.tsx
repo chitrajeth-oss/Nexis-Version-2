@@ -1,27 +1,46 @@
 import Link from "next/link";
 
-import { channelLabel, mockLeads } from "@/data/leads";
+import {
+  filterLeadsByInboxChip,
+  NexisInboxCards,
+  parseInboxChip,
+  type InboxChannelFilter,
+  type InboxChipFilter,
+} from "@/components/nexis/nexis-inbox-cards";
+import { mockLeads } from "@/data/leads";
 
-type ChannelFilter = "all" | "email" | "text" | "whatsapp";
+function inboxHref(channel: InboxChannelFilter, inbox: InboxChipFilter, plain: boolean) {
+  const p = new URLSearchParams();
+  if (channel !== "all") p.set("channel", channel);
+  if (inbox !== "all") p.set("inbox", inbox);
+  if (plain) p.set("cards", "plain");
+  const q = p.toString();
+  return q ? `/inbox?${q}` : "/inbox";
+}
 
 export default async function InboxPage({
   searchParams,
 }: {
-  searchParams: Promise<{ channel?: string }>;
+  searchParams: Promise<{ channel?: string; inbox?: string; cards?: string }>;
 }) {
   const sp = await searchParams;
   const raw = (sp.channel ?? "all").toLowerCase();
-  const channel: ChannelFilter =
-    raw === "email" || raw === "text" || raw === "whatsapp" ? (raw as ChannelFilter) : "all";
+  const channel: InboxChannelFilter =
+    raw === "email" || raw === "text" || raw === "whatsapp" ? (raw as InboxChannelFilter) : "all";
 
-  const filtered =
+  const inboxChip = parseInboxChip(sp.inbox);
+  const plainSurface = sp.cards === "plain";
+
+  const filteredByChannel =
     channel === "all"
       ? mockLeads
       : mockLeads.filter((l) => l.messages.some((m) => m.channel === channel));
 
-  const q = (ch: ChannelFilter, label: string) => {
+  const cardLeads = filterLeadsByInboxChip(filteredByChannel, inboxChip);
+
+  const q = (ch: InboxChannelFilter, label: string) => {
     const active = channel === ch;
-    const href = ch === "all" ? "/inbox" : `/inbox?channel=${ch}`;
+    const href = inboxHref(ch, inboxChip, plainSurface);
     return (
       <Link key={ch} href={href} className={`nexis-filter-link${active ? " active" : ""}`}>
         {label}
@@ -31,9 +50,27 @@ export default async function InboxPage({
 
   return (
     <div>
-      <div className="nexis-page-head">
+      <div className="nexis-page-head nexis-page-head--inbox-cards">
         <h2>Inbox</h2>
         <p>Unified threads across Gmail, SMS, and WhatsApp (V1 mock data).</p>
+      </div>
+
+      <div className="nexis-filter-row" style={{ marginBottom: 12 }}>
+        <span className="muted" style={{ marginRight: 8 }}>
+          Card tint:
+        </span>
+        <Link
+          href={inboxHref(channel, inboxChip, false)}
+          className={`nexis-filter-link${!plainSurface ? " active" : ""}`}
+        >
+          Tinted
+        </Link>
+        <Link
+          href={inboxHref(channel, inboxChip, true)}
+          className={`nexis-filter-link${plainSurface ? " active" : ""}`}
+        >
+          Plain white
+        </Link>
       </div>
 
       <div className="nexis-filter-row">
@@ -43,29 +80,7 @@ export default async function InboxPage({
         {q("whatsapp", "WhatsApp")}
       </div>
 
-      <div className="nexis-content-col" style={{ maxWidth: 900 }}>
-        {filtered.map((lead) => {
-          const last = lead.messages[lead.messages.length - 1];
-          return (
-            <Link key={lead.id} href={`/lead/${lead.id}`} className="nexis-queue-row">
-              <div>
-                <div style={{ fontWeight: 700, color: "var(--text-slate)", marginBottom: 4 }}>{lead.name}</div>
-                <div className="nexis-queue-meta">{lead.email}</div>
-                <div style={{ marginTop: 8, fontSize: 13, color: "var(--text)" }}>{lead.lastMessage}</div>
-                <div className="nexis-queue-meta" style={{ marginTop: 6 }}>
-                  {last && <span className="nexis-pill">{channelLabel(last.channel)}</span>}
-                  <span className="nexis-pill">{lead.status}</span>
-                  <span className={lead.urgency === "high" ? "nexis-pill nexis-pill-urgent" : "nexis-pill"}>{lead.urgency}</span>
-                </div>
-              </div>
-              <div className="muted" style={{ fontSize: 12, textAlign: "right" }}>
-                {lead.lastMessageTime.toLocaleString()}
-              </div>
-            </Link>
-          );
-        })}
-        {!filtered.length && <p className="muted">No threads for this filter.</p>}
-      </div>
+      <NexisInboxCards leads={cardLeads} channel={channel} inboxChip={inboxChip} plainSurface={plainSurface} />
     </div>
   );
 }

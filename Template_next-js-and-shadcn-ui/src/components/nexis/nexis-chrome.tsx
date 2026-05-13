@@ -3,9 +3,14 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
-import { Fragment, Suspense } from "react";
+import { Fragment, Suspense, useEffect, useState } from "react";
 
+import { NexisClassicMark, NexisWordmarkLogo } from "@/components/nexis/nexis-brand-logo";
 import { NexisPreferenceSync } from "@/components/nexis/nexis-preference-sync";
+import {
+  isClassicBrandLogo,
+  NEXIS_PREFS_CHANGED_EVENT,
+} from "@/lib/nexis-preferences";
 import { CMA_WORKSPACE_HAWTHORNE } from "@/data/cma-workspace";
 
 type NavSubItem = {
@@ -34,16 +39,14 @@ function matchCrmPath(p: string) {
 const nav: NavItem[] = [
   { href: "/today", label: "Dashboard", icon: <IconDashboard />, match: (p) => p === "/today" },
   { href: "/inbox", label: "Leads Inbox", icon: <IconInbox />, match: (p) => p === "/inbox" },
-  { href: "/crm", label: "Lead 1", icon: <IconCrm />, match: matchCrmPath },
-  { href: "/lead", label: "Lead 2", icon: <IconLead />, match: matchLeadPath },
-  { href: "/follow-up", label: "Follow-up Queue", icon: <IconClipboard />, match: (p) => p.startsWith("/follow-up") },
-  { href: "/pipeline", label: "Pipeline", icon: <IconPipeline />, match: (p) => p.startsWith("/pipeline") },
   {
     href: "/contacts",
     label: "Contacts",
     icon: <IconContacts />,
     match: (p) => p.startsWith("/contacts"),
   },
+  { href: "/crm", label: "Lead 1", icon: <IconCrm />, match: matchCrmPath },
+  { href: "/lead", label: "Lead 2", icon: <IconLead />, match: matchLeadPath },
   {
     href: "/property-interest",
     label: "Property Interest",
@@ -64,8 +67,9 @@ const nav: NavItem[] = [
       },
     ],
   },
+  { href: "/follow-up", label: "Follow-up Queue", icon: <IconClipboard />, match: (p) => p.startsWith("/follow-up") },
+  { href: "/pipeline", label: "Pipeline", icon: <IconPipeline />, match: (p) => p.startsWith("/pipeline") },
   { href: "/templates", label: "Templates & Replies", icon: <IconTemplates />, match: (p) => p.startsWith("/templates") },
-  { href: "/settings", label: "Settings", icon: <IconSettings />, match: (p) => p === "/settings" },
 ];
 
 function isSubActive(searchParams: URLSearchParams, sub: NavSubItem) {
@@ -121,25 +125,164 @@ function NexisSidebarNavItems() {
   );
 }
 
+function IconGearMgmt() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.063-.374-.313-.686-.645-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function IconMembersMgmt() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function IconUpgradeMgmt() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path d="M14 2v6h6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="17" cy="7" r="2.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function SidebarBrand() {
+  /** N+X wordmark is the default unless the user explicitly chose “Classic” in Settings. */
+  const [brandLogo, setBrandLogo] = useState<"classic" | "wordmark">(() =>
+    typeof window !== "undefined" && isClassicBrandLogo() ? "classic" : "wordmark",
+  );
+
+  useEffect(() => {
+    const sync = () => {
+      setBrandLogo(isClassicBrandLogo() ? "classic" : "wordmark");
+    };
+    sync();
+    window.addEventListener(NEXIS_PREFS_CHANGED_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(NEXIS_PREFS_CHANGED_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
+  if (brandLogo === "wordmark") {
+    return (
+      <div className="sidebar-brand-row">
+        <Link
+          href="/today"
+          className="sidebar-brand-link sidebar-brand-link--wordmark"
+          title="Nexis home"
+          aria-label="Nexis home"
+        >
+          <NexisWordmarkLogo layout="horizontal" />
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="sidebar-brand-row">
+      <Link href="/today" className="sidebar-brand-link" title="Nexis home" aria-label="Nexis home">
+        <NexisClassicMark />
+        <span className="sidebar-brand-text">Nexis</span>
+      </Link>
+    </div>
+  );
+}
+
+function SidebarManagement() {
+  const pathname = usePathname();
+  const rows: { href: string; label: string; icon: ReactNode; active: boolean }[] = [
+    { href: "/settings", label: "Settings", icon: <IconGearMgmt />, active: pathname === "/settings" },
+    { href: "/members", label: "Members", icon: <IconMembersMgmt />, active: pathname.startsWith("/members") },
+    { href: "/upgrade", label: "Upgrade", icon: <IconUpgradeMgmt />, active: pathname.startsWith("/upgrade") },
+  ];
+
+  return (
+    <div className="sidebar-mgmt" aria-label="Management">
+      <div className="sidebar-mgmt-title">Management</div>
+      {rows.map((row) => (
+        <Link key={row.href} href={row.href} className={`nav-row${row.active ? " active" : ""}`}>
+          <span className="nav-row-inner">
+            {row.icon}
+            <span className="nav-row-label">{row.label}</span>
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+function TopbarBrandAffordance() {
+  const [sidebarClassic, setSidebarClassic] = useState(() =>
+    typeof window !== "undefined" ? isClassicBrandLogo() : false,
+  );
+
+  useEffect(() => {
+    const sync = () => setSidebarClassic(isClassicBrandLogo());
+    sync();
+    window.addEventListener(NEXIS_PREFS_CHANGED_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(NEXIS_PREFS_CHANGED_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
+  if (!sidebarClassic) return null;
+
+  return (
+    <Link href="/today" className="topbar-brand" title="Nexis home" aria-label="Nexis home">
+      <NexisWordmarkLogo layout="horizontal" />
+    </Link>
+  );
+}
+
 export function NexisChrome({ children, fontClassName }: { children: ReactNode; fontClassName: string }) {
   return (
     <div className={`nexis-app ${fontClassName}`}>
       <aside className="sidebar" aria-label="Main navigation">
-        <div className="sidebar-brand-row">
-          <Link href="/today" className="sidebar-brand-link" title="Nexis home" aria-label="Nexis home">
-            <span className="sidebar-brand">
-              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <g stroke="currentColor" strokeLinecap="butt" strokeLinejoin="miter">
-                  <path strokeWidth="4.1" d="M8 3.5V28.5" />
-                  <path strokeWidth="4.1" d="M24 3.5V28.5" />
-                  <path strokeWidth="4" d="M10.2 3.5L21.8 28.5" />
-                  <path strokeWidth="1.35" d="M10.2 28.5L21.8 3.5" />
-                </g>
-              </svg>
-            </span>
-            <span className="sidebar-brand-text">Nexis</span>
-          </Link>
-        </div>
+        <SidebarBrand />
 
         <div className="sidebar-quick-row">
           <button type="button" className="sidebar-quick-create" title="V1 placeholder">
@@ -160,6 +303,7 @@ export function NexisChrome({ children, fontClassName }: { children: ReactNode; 
           <Suspense fallback={null}>
             <NexisSidebarNavItems />
           </Suspense>
+          <SidebarManagement />
         </nav>
 
         <div className="sidebar-bottom">
@@ -200,6 +344,7 @@ export function NexisChrome({ children, fontClassName }: { children: ReactNode; 
 
       <div className="shell">
         <header className="topbar">
+          <TopbarBrandAffordance />
           <div className="search-wrap">
             <div className="search">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -385,20 +530,6 @@ function IconTemplates() {
       <rect x="3" y="3" width="18" height="10" rx="1" fill="none" stroke="currentColor" strokeWidth="1.5" />
       <rect x="3" y="15" width="8" height="6" rx="1" fill="none" stroke="currentColor" strokeWidth="1.5" />
       <rect x="13" y="15" width="8" height="6" rx="1" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-function IconSettings() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path
-        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
     </svg>
   );
 }

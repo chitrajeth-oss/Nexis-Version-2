@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { NexisLeadDetailView } from "@/components/nexis/nexis-lead-detail-view";
+import { NexisLeadWorkspace } from "@/components/nexis/nexis-lead-workspace";
 import { getLeadById } from "@/data/leads";
 
 interface PageProps {
@@ -13,5 +13,5 @@ export default async function NexisLeadPage({ params }: PageProps) {
   if (!lead) {
     notFound();
   }
-  return <NexisLeadDetailView lead={lead} />;
+  return <NexisLeadWorkspace lead={lead} />;
 }

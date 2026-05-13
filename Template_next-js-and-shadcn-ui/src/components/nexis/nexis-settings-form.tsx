@@ -1,8 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+import { NexisWordmarkLogo } from "@/components/nexis/nexis-brand-logo";
+import {
+  isClassicBrandLogo,
+  notifyNexisPreferencesChanged,
+  writeNexisPreferences,
+} from "@/lib/nexis-preferences";
 
 export function NexisSettingsForm() {
+  const [brandLogo, setBrandLogo] = useState<"classic" | "wordmark">(() =>
+    typeof window !== "undefined" && isClassicBrandLogo() ? "classic" : "wordmark",
+  );
   const [gmailMock, setGmailMock] = useState(true);
   const [smsMock, setSmsMock] = useState(true);
   const [waMock, setWaMock] = useState(true);
@@ -10,11 +20,59 @@ export function NexisSettingsForm() {
     "Hi {{name}},\n\nThanks for reaching out about {{topic}}. I’ll pull the latest details and follow up shortly.\n\n— {{agent}}",
   );
 
+  useEffect(() => {
+    setBrandLogo(isClassicBrandLogo() ? "classic" : "wordmark");
+  }, []);
+
+  function applyBrandLogo(next: "classic" | "wordmark") {
+    setBrandLogo(next);
+    writeNexisPreferences({ brandLogo: next });
+    notifyNexisPreferencesChanged();
+  }
+
   return (
     <div className="nexis-panel">
       <div className="nexis-page-head">
         <h2>Settings</h2>
-        <p className="muted">V1: channel mocks and default reply template (local only, not persisted).</p>
+        <p className="muted">V1: logo choice persists locally; channel mocks and template below are session-only.</p>
+      </div>
+
+      <div className="nexis-settings-group">
+        <h3>Brand & logo</h3>
+        <p className="muted" style={{ marginBottom: 8 }}>
+          Sidebar home link — saved in this browser (<code>localStorage</code>). The stylized Nexis wordmark (original mark +
+          “Nexis” with orange accent on <strong>x</strong>) is the default; choose Classic for plain “Nexis” text.
+        </p>
+        <div className="fields">
+          <label className="nexis-toggle-row">
+            <span>Original mark + Nexis (accent on x) — default</span>
+            <input
+              className="nexis-check"
+              type="radio"
+              name="nexis-brand-logo"
+              checked={brandLogo === "wordmark"}
+              onChange={() => applyBrandLogo("wordmark")}
+            />
+          </label>
+          <label className="nexis-toggle-row">
+            <span>Classic — plain “Nexis” (no accent on x)</span>
+            <input
+              className="nexis-check"
+              type="radio"
+              name="nexis-brand-logo"
+              checked={brandLogo === "classic"}
+              onChange={() => applyBrandLogo("classic")}
+            />
+          </label>
+        </div>
+        <div className="nexis-settings-brand-preview">
+          <div className="nexis-settings-brand-preview-label">Sidebar (horizontal)</div>
+          <NexisWordmarkLogo layout="horizontal" />
+        </div>
+        <div className="nexis-settings-brand-preview">
+          <div className="nexis-settings-brand-preview-label">Stacked (headers, splash)</div>
+          <NexisWordmarkLogo layout="stacked" />
+        </div>
       </div>
 
       <div className="nexis-settings-group">
