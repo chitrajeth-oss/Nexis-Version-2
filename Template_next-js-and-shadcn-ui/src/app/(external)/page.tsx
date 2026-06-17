@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
 export default function Home() {
-  redirect("/today");
+  redirect("/inbox");
   return null;
 }

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Inter } from "next/font/google";
 
 import { NexisChrome } from "@/components/nexis/nexis-chrome";
+import { NexisInboxRefreshListener } from "@/components/nexis/nexis-inbox-refresh-listener";
 
 import "@/styles/nexis-shell.css";
 
@@ -12,5 +13,10 @@ const inter = Inter({
 });
 
 export default function NexisLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <NexisChrome fontClassName={inter.className}>{children}</NexisChrome>;
+  return (
+    <NexisChrome fontClassName={inter.className}>
+      <NexisInboxRefreshListener />
+      {children}
+    </NexisChrome>
+  );
 }

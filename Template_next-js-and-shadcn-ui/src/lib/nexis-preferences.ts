@@ -9,7 +9,7 @@ export type NexisPreferences = {
   todayView?: "hub" | "queue";
   todayCardsPlain?: boolean;
   inboxCardsPlain?: boolean;
-  /** Saved channel filter for Inbox: all | email | text | whatsapp */
+  /** Saved channel filter for Inbox: all | email | text */
   inboxChannel?: string;
   /** Saved inbox chip: all | waiting | hot | followup */
   inboxChip?: string;

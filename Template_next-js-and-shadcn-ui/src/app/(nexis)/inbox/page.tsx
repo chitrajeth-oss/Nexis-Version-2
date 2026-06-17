@@ -1,86 +1,52 @@
-import Link from "next/link";
+import { NexisLeadsDebugBanner } from "@/components/nexis/nexis-leads-debug-banner";
+import { type InboxChannelFilter } from "@/components/nexis/nexis-inbox-cards";
+import { NexisTodayGmailAutoSync } from "@/components/nexis/nexis-today-gmail-auto-sync";
+import { NexisTodayHub } from "@/components/nexis/nexis-today-hub";
+import { loadNexisLeadsForDashboard } from "@/lib/nexis/nexis-leads-data";
 
-import {
-  filterLeadsByInboxChip,
-  NexisInboxCards,
-  parseInboxChip,
-  type InboxChannelFilter,
-  type InboxChipFilter,
-} from "@/components/nexis/nexis-inbox-cards";
-import { mockLeads } from "@/data/leads";
+export const dynamic = "force-dynamic";
 
-function inboxHref(channel: InboxChannelFilter, inbox: InboxChipFilter, plain: boolean) {
-  const p = new URLSearchParams();
-  if (channel !== "all") p.set("channel", channel);
-  if (inbox !== "all") p.set("inbox", inbox);
-  if (plain) p.set("cards", "plain");
-  const q = p.toString();
-  return q ? `/inbox?${q}` : "/inbox";
+const EMPTY_GMAIL_MESSAGE = "No Gmail leads yet. Connect Gmail in Settings to import your inbox.";
+
+function resolveEmptyMessage(load: Awaited<ReturnType<typeof loadNexisLeadsForDashboard>>): string | null {
+  if (load.leads.length > 0) {
+    return null;
+  }
+  if (!load.ownerId) {
+    return "Connect Gmail in Settings to load your lead queue.";
+  }
+  if (load.supabaseLeadCount > 0 && load.eligibleLeadCount === 0) {
+    return `${EMPTY_GMAIL_MESSAGE} (${load.supabaseLeadCount} row(s) in Supabase are filtered out as non–real-estate.)`;
+  }
+  return EMPTY_GMAIL_MESSAGE;
 }
 
 export default async function InboxPage({
   searchParams,
 }: {
-  searchParams: Promise<{ channel?: string; inbox?: string; cards?: string }>;
+  searchParams: Promise<{ channel?: string; debug?: string }>;
 }) {
   const sp = await searchParams;
+  const showDebug = sp.debug === "1" || process.env.NEXIS_DEBUG_LEADS === "true";
+
   const raw = (sp.channel ?? "all").toLowerCase();
   const channel: InboxChannelFilter =
-    raw === "email" || raw === "text" || raw === "whatsapp" ? (raw as InboxChannelFilter) : "all";
+    raw === "email" || raw === "text" ? (raw as InboxChannelFilter) : "all";
 
-  const inboxChip = parseInboxChip(sp.inbox);
-  const plainSurface = sp.cards === "plain";
-
-  const filteredByChannel =
-    channel === "all"
-      ? mockLeads
-      : mockLeads.filter((l) => l.messages.some((m) => m.channel === channel));
-
-  const cardLeads = filterLeadsByInboxChip(filteredByChannel, inboxChip);
-
-  const q = (ch: InboxChannelFilter, label: string) => {
-    const active = channel === ch;
-    const href = inboxHref(ch, inboxChip, plainSurface);
-    return (
-      <Link key={ch} href={href} className={`nexis-filter-link${active ? " active" : ""}`}>
-        {label}
-      </Link>
-    );
-  };
+  const load = await loadNexisLeadsForDashboard();
+  const emptyMessage = resolveEmptyMessage(load);
 
   return (
-    <div>
-      <div className="nexis-page-head nexis-page-head--inbox-cards">
-        <h2>Inbox</h2>
-        <p>Unified threads across Gmail, SMS, and WhatsApp (V1 mock data).</p>
-      </div>
-
-      <div className="nexis-filter-row" style={{ marginBottom: 12 }}>
-        <span className="muted" style={{ marginRight: 8 }}>
-          Card tint:
-        </span>
-        <Link
-          href={inboxHref(channel, inboxChip, false)}
-          className={`nexis-filter-link${!plainSurface ? " active" : ""}`}
-        >
-          Tinted
-        </Link>
-        <Link
-          href={inboxHref(channel, inboxChip, true)}
-          className={`nexis-filter-link${plainSurface ? " active" : ""}`}
-        >
-          Plain white
-        </Link>
-      </div>
-
-      <div className="nexis-filter-row">
-        {q("all", "All channels")}
-        {q("email", "Gmail")}
-        {q("text", "SMS")}
-        {q("whatsapp", "WhatsApp")}
-      </div>
-
-      <NexisInboxCards leads={cardLeads} channel={channel} inboxChip={inboxChip} plainSurface={plainSurface} />
+    <div className="nexis-inbox-route">
+      <NexisTodayGmailAutoSync />
+      {showDebug ? <NexisLeadsDebugBanner load={load} /> : null}
+      <NexisTodayHub
+        leads={load.leads}
+        inboxThreads={load.inboxThreads}
+        emptyMessage={emptyMessage}
+        loadError={load.loadError}
+        channel={channel}
+      />
     </div>
   );
 }

@@ -1,28 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { MOCK_CONTACT, MOCK_CONTACT_EMAILS } from "@/data/contacts-mock";
+import { NexisLeadsEmptyState } from "@/components/nexis/nexis-leads-empty-state";
+import type { Lead } from "@/data/leads";
+import {
+  contactInitials,
+  mapLeadToListItem,
+  sourceLabel,
+  statusBadgeLabel,
+} from "@/lib/nexis/contacts-view";
+import { leadContactThreadPath } from "@/lib/nexis/lead-routes";
 
-const TABS = [
-  { id: "activity", label: "Activity" },
-  { id: "tasks", label: "Tasks" },
-  { id: "emails", label: "Emails" },
-  { id: "communications", label: "Communications" },
-  { id: "documents", label: "Documents" },
-] as const;
+export type NexisContactsWorkspaceProps = {
+  leads: Lead[];
+  initialLeadId?: string | null;
+};
 
-type TabId = (typeof TABS)[number]["id"];
-
-function IconCopy() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <rect x="8" y="8" width="12" height="12" rx="2" />
-      <path d="M6 16H5a2 2 0 01-2-2V5a2 2 0 012-2h9a2 2 0 012 2v1" />
-    </svg>
-  );
-}
 
 function IconPhone() {
   return (
@@ -60,60 +55,186 @@ function IconMore() {
   );
 }
 
-function IconChevronDown() {
+function IconSearch() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-      <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20l-4-4" strokeLinecap="round" />
     </svg>
   );
 }
 
-export function NexisContactsWorkspace() {
-  const [tab, setTab] = useState<TabId>("emails");
+function IconContactSilhouette() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden>
+      <circle cx="12" cy="8.5" r="3.5" fill="#94a3b8" />
+      <path d="M5 19.5c0-3.5 3.1-6.5 7-6.5s7 3 7 6.5" fill="#94a3b8" />
+    </svg>
+  );
+}
+
+function matchesContactSearch(lead: Lead, query: string): boolean {
+  const q = query.trim().toLowerCase();
+  if (!q) {
+    return true;
+  }
+  const haystack = [lead.name, lead.email, lead.company, lead.phone, lead.address]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  return haystack.includes(q);
+}
+
+function formatLastActivity(d: Date): string {
+  return d.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+}
+
+function copyEmail(email: string) {
+  if (typeof navigator !== "undefined" && navigator.clipboard) {
+    void navigator.clipboard.writeText(email);
+  }
+}
+
+function contactsPageHref(leadId: string): string {
+  return `/contacts?id=${encodeURIComponent(leadId)}`;
+}
+
+export function NexisContactsWorkspace({ leads, initialLeadId }: NexisContactsWorkspaceProps) {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedId, setSelectedId] = useState<string | null>(initialLeadId ?? null);
+
+  useEffect(() => {
+    setSelectedId(initialLeadId ?? null);
+  }, [initialLeadId]);
+
+  const filteredLeads = useMemo(() => {
+    return leads.filter((lead) => matchesContactSearch(lead, searchQuery));
+  }, [leads, searchQuery]);
+
+  const listItems = useMemo(() => filteredLeads.map(mapLeadToListItem), [filteredLeads]);
+
+  const selected = useMemo(() => {
+    if (!filteredLeads.length) {
+      return null;
+    }
+    if (selectedId) {
+      return filteredLeads.find((l) => l.id === selectedId) ?? filteredLeads[0];
+    }
+    return filteredLeads[0];
+  }, [filteredLeads, selectedId]);
+
+  const selectLead = useCallback((leadId: string) => {
+    setSelectedId(leadId);
+  }, []);
+
+  const contactThreadHref = useCallback((lead: Lead) => leadContactThreadPath(lead), []);
+
+  if (!leads.length) {
+    return (
+      <NexisLeadsEmptyState message="No leads yet. Go to Settings and sync Gmail, or add a lead." />
+    );
+  }
+
+  const badge = selected ? statusBadgeLabel(selected.status) : "";
+  const selectedThreadHref = selected ? contactThreadHref(selected) : "/contacts";
 
   return (
     <div className="nexis-contacts nexis-main-tint">
-      <div className="nexis-contacts__layout">
-        <section className="nexis-contacts__profile card">
+      <div className="nexis-contacts__search-row">
+        <div className="activity-search nexis-contacts__search">
+          <input
+            type="search"
+            placeholder="Search leads by name or email"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label="Search leads"
+          />
+          <span className="search-icon" aria-hidden>
+            <IconSearch />
+          </span>
+        </div>
+      </div>
+
+      <div className="nexis-contacts__layout nexis-contacts__layout--with-rail">
+        <aside className="nexis-contacts__rail card" aria-label="Contact List">
+          <div className="nexis-contacts__rail-head muted">
+            Contact List ({listItems.length}
+            {searchQuery.trim() ? ` of ${leads.length}` : ""})
+          </div>
+          {listItems.length === 0 ? (
+            <p className="muted nexis-contacts__rail-empty">No leads match your search.</p>
+          ) : (
+            <ul className="nexis-contacts__rail-list nexis-contacts__rail-list--records">
+              {listItems.map((item) => {
+                const active = selected ? item.id === selected.id : false;
+                return (
+                  <li
+                    key={item.id}
+                    className={`nexis-contacts__rail-row${active ? " nexis-contacts__rail-row--active" : ""}`}
+                  >
+                    <Link
+                      href={contactsPageHref(item.id)}
+                      scroll={false}
+                      className="nexis-contacts__rail-item"
+                      aria-current={active ? "true" : undefined}
+                      aria-label={`View ${item.name}`}
+                      onClick={() => selectLead(item.id)}
+                    >
+                      <span className="nexis-contacts__rail-avatar nexis-contacts__rail-avatar--silhouette" aria-hidden>
+                        <IconContactSilhouette />
+                      </span>
+                      <span className="nexis-contacts__rail-text">
+                        <span className="nexis-contacts__rail-name">{item.name}</span>
+                        <span className="nexis-contacts__rail-email">{item.email}</span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </aside>
+
+        {selected ? (
+        <section className="nexis-contacts__profile card" aria-label={`${selected.name} profile`}>
           <div className="nexis-contacts__breadcrumb muted">
-            <span>Contacts</span>
+            <span>Leads</span>
             <span className="nexis-contacts__bc-sep" aria-hidden>
               /
             </span>
-            <span>{MOCK_CONTACT.name}</span>
+            <span>{selected.name}</span>
           </div>
 
           <div className="nexis-contacts__hero">
             <div className="nexis-contacts__avatar-wrap">
-              <img
-                src={MOCK_CONTACT.avatarUrl}
-                alt=""
-                className="nexis-contacts__avatar"
-                referrerPolicy="no-referrer"
-                width={72}
-                height={72}
-              />
+              <span className="nexis-contacts__avatar nexis-contacts__avatar--initials" aria-hidden>
+                {contactInitials(selected.name)}
+              </span>
             </div>
             <div className="nexis-contacts__hero-text">
-              <h1 className="nexis-contacts__name">{MOCK_CONTACT.name}</h1>
-              <p className="nexis-contacts__company muted">{MOCK_CONTACT.company}</p>
+              <div className="nexis-contacts__name-row">
+                <h1 className="nexis-contacts__name">{selected.name}</h1>
+                <Link href={selectedThreadHref} className="nexis-btn-primary nexis-contacts__inbox-btn">
+                  Inbox
+                </Link>
+              </div>
               <span className="nexis-contacts__badge">
                 <span className="nexis-contacts__badge-dot" aria-hidden />
-                {MOCK_CONTACT.badge}
+                {badge}
               </span>
             </div>
           </div>
 
           <div className="nexis-contacts__actions" role="toolbar" aria-label="Contact actions">
-            <button type="button" className="nexis-contacts__icon-btn" aria-label="Call">
+            <button type="button" className="nexis-contacts__icon-btn" aria-label="Call" disabled={!selected.phone}>
               <IconPhone />
             </button>
             <button type="button" className="nexis-contacts__icon-btn" aria-label="Message">
               <IconMail />
             </button>
-            <button type="button" className="nexis-contacts__icon-btn" aria-label="Email">
+            <Link href={selectedThreadHref} className="nexis-contacts__icon-btn" aria-label="Open email thread">
               <IconMail />
-            </button>
+            </Link>
             <button type="button" className="nexis-contacts__icon-btn" aria-label="Schedule">
               <IconCalendar />
             </button>
@@ -127,25 +248,16 @@ export function NexisContactsWorkspace() {
             <div className="nexis-contacts__field">
               <span className="nexis-contacts__label muted">Email</span>
               <div className="nexis-contacts__field-row">
-                <span>{MOCK_CONTACT.email}</span>
-                <button type="button" className="nexis-contacts__copy" title="Copy email" aria-label="Copy email">
-                  <IconCopy />
+                <span>{selected.email}</span>
+                <button
+                  type="button"
+                  className="nexis-contacts__copy link-teal"
+                  title="Copy email"
+                  aria-label="Copy email"
+                  onClick={() => copyEmail(selected.email)}
+                >
+                  Copy
                 </button>
-              </div>
-            </div>
-            <div className="nexis-contacts__field">
-              <span className="nexis-contacts__label muted">Phone</span>
-              <div>
-                {MOCK_CONTACT.phone}{" "}
-                <span className="muted">({MOCK_CONTACT.phoneLabel})</span>
-              </div>
-            </div>
-            <div className="nexis-contacts__field">
-              <span className="nexis-contacts__label muted">Address</span>
-              <div>
-                {MOCK_CONTACT.addressLines.map((line) => (
-                  <div key={line}>{line}</div>
-                ))}
               </div>
             </div>
             <Link href="/property-interest" className="link-teal nexis-contacts__add-link">
@@ -156,8 +268,8 @@ export function NexisContactsWorkspace() {
           <div className="nexis-contacts__section nexis-contacts__section--meta">
             <div className="nexis-contacts__meta-stack">
               <div>
-                <div className="nexis-contacts__label muted">Date created</div>
-                <div className="nexis-contacts__meta-val">{MOCK_CONTACT.created}</div>
+                <div className="nexis-contacts__label muted">Last activity</div>
+                <div className="nexis-contacts__meta-val">{formatLastActivity(selected.lastMessageTime)}</div>
               </div>
               <div>
                 <div className="nexis-contacts__label muted">Lead source</div>
@@ -165,80 +277,17 @@ export function NexisContactsWorkspace() {
                   <span className="nexis-contacts__g-mark" aria-hidden>
                     G
                   </span>
-                  {MOCK_CONTACT.leadSource}
+                  {sourceLabel(selected.source)}
                 </div>
-              </div>
-              <div>
-                <div className="nexis-contacts__label muted">Assigned to</div>
-                <button type="button" className="nexis-contacts__pill-btn">
-                  <span className="nexis-contacts__mini-avatar" aria-hidden>
-                    J
-                  </span>
-                  {MOCK_CONTACT.assignedTo}
-                  <IconChevronDown />
-                </button>
-              </div>
-              <div>
-                <div className="nexis-contacts__label muted">Lead status</div>
-                <button type="button" className="nexis-contacts__pill-btn">
-                  {MOCK_CONTACT.badge}
-                  <IconChevronDown />
-                </button>
               </div>
             </div>
           </div>
         </section>
-
-        <section className="nexis-contacts__panel card">
-          <div className="nexis-contacts__tabs" role="tablist" aria-label="Contact workspace">
-            {TABS.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={tab === t.id}
-                className={`nexis-contacts__tab${tab === t.id ? " nexis-contacts__tab--active" : ""}`}
-                onClick={() => setTab(t.id)}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="nexis-contacts__tab-body">
-            {tab === "emails" ? (
-              <>
-                <h2 className="nexis-contacts__emails-h">Emails ({MOCK_CONTACT_EMAILS.length})</h2>
-                <ul className="nexis-contacts__email-list">
-                  {MOCK_CONTACT_EMAILS.map((row) => (
-                    <li key={row.id} className="nexis-contacts__email-item">
-                      <div className="nexis-contacts__email-avatar" aria-hidden>
-                        {row.avatarUrl ? (
-                          <img src={row.avatarUrl} alt="" referrerPolicy="no-referrer" width={40} height={40} />
-                        ) : (
-                          row.initials
-                        )}
-                      </div>
-                      <div className="nexis-contacts__email-main">
-                        <div className="nexis-contacts__email-top">
-                          <span className="nexis-contacts__email-from">{row.sender}</span>
-                          <span className="nexis-contacts__email-to muted">{row.toLine}</span>
-                        </div>
-                        <div className="nexis-contacts__email-subject">{row.subject}</div>
-                        <div className="nexis-contacts__email-preview muted">{row.preview}</div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : (
-              <p className="muted nexis-contacts__placeholder">
-                <strong className="nexis-contacts__ph-strong">{TABS.find((x) => x.id === tab)?.label}</strong> — V1
-                placeholder. Wire timeline, tasks, or files here.
-              </p>
-            )}
-          </div>
-        </section>
+        ) : (
+          <section className="nexis-contacts__profile card nexis-contacts__profile--empty">
+            <p className="muted">Search for a lead by name or email to view their details.</p>
+          </section>
+        )}
       </div>
     </div>
   );

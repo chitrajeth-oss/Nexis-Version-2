@@ -3,7 +3,7 @@ export interface Message {
   content: string;
   timestamp: Date;
   from: "lead" | "agent";
-  channel: "email" | "text" | "whatsapp";
+  channel: "email" | "text";
 }
 
 export type LeadStage = "new" | "active" | "follow-up" | "qualified";
@@ -50,6 +50,8 @@ export interface Lead {
   reminderLabel?: string;
   /** When set, queue shows overdue styling (V1 mock). */
   reminderDue?: Date;
+  /** Gmail thread unread state (synced from labelIds); inbox list uses bold when true. */
+  emailUnread?: boolean;
 }
 
 export interface CompRow {
@@ -156,7 +158,7 @@ export const mockLeads: Lead[] = [
     urgency: "medium",
     status: "waiting",
     stage: "follow-up",
-    source: "WhatsApp",
+    source: "SMS",
     tags: ["Buyer"],
     nextAction: "Send HOA + floor plan PDF",
     propertyInterest: "Court St condo",
@@ -170,11 +172,11 @@ export const mockLeads: Lead[] = [
     ],
     budgetHint: "$520–560k",
     timelineHint: "2–4 weeks",
-    aiSummary: "Requests documents before second showing. WhatsApp preferred.",
+    aiSummary: "Requests documents before second showing. SMS preferred.",
     messages: [
-      { id: "m4a", content: "Is the Court St unit pet-friendly?", timestamp: new Date(Date.now() - days(1)), from: "lead", channel: "whatsapp" },
-      { id: "m4b", content: "Yes — two pets under 35 lbs. I’ll attach HOA rules.", timestamp: new Date(Date.now() - days(1) + hours(2)), from: "agent", channel: "whatsapp" },
-      { id: "m4c", content: "Can you send floor plan + HOA fees?", timestamp: new Date(Date.now() - hours(6)), from: "lead", channel: "whatsapp" },
+      { id: "m4a", content: "Is the Court St unit pet-friendly?", timestamp: new Date(Date.now() - days(1)), from: "lead", channel: "text" },
+      { id: "m4b", content: "Yes — two pets under 35 lbs. I’ll attach HOA rules.", timestamp: new Date(Date.now() - days(1) + hours(2)), from: "agent", channel: "text" },
+      { id: "m4c", content: "Can you send floor plan + HOA fees?", timestamp: new Date(Date.now() - hours(6)), from: "lead", channel: "text" },
     ],
   },
   {
@@ -250,7 +252,7 @@ export const mockLeads: Lead[] = [
     urgency: "low",
     status: "active",
     stage: "active",
-    source: "WhatsApp",
+    source: "SMS",
     tags: ["Buyer"],
     nextAction: "Send school boundary links",
     propertyInterest: "Northside SFH",
@@ -258,7 +260,7 @@ export const mockLeads: Lead[] = [
     timelineHint: "90+ days",
     aiSummary: "Early research phase; nurture with education content.",
     messages: [
-      { id: "m8a", content: "Voice note: asking about schools (transcribed mock).", timestamp: new Date(Date.now() - hours(14)), from: "lead", channel: "whatsapp" },
+      { id: "m8a", content: "Voice note: asking about schools (transcribed mock).", timestamp: new Date(Date.now() - hours(14)), from: "lead", channel: "text" },
     ],
   },
   {
@@ -271,7 +273,7 @@ export const mockLeads: Lead[] = [
     urgency: "low",
     status: "stale",
     stage: "new",
-    source: "WhatsApp",
+    source: "SMS",
     tags: ["Nurture"],
     nextAction: "Light check-in",
     propertyInterest: "General inventory",
@@ -279,7 +281,7 @@ export const mockLeads: Lead[] = [
     timelineHint: "Unknown",
     aiSummary: "Broad inquiry; low urgency until qualification questions answered.",
     messages: [
-      { id: "m3a", content: "Hello, do you have any listings available?", timestamp: new Date(Date.now() - days(2)), from: "lead", channel: "whatsapp" },
+      { id: "m3a", content: "Hello, do you have any listings available?", timestamp: new Date(Date.now() - days(2)), from: "lead", channel: "text" },
     ],
   },
   {
@@ -328,17 +330,17 @@ export const mockLeads: Lead[] = [
   },
 ];
 
-export function getPrioritizedLeads(): Lead[] {
+export function getPrioritizedLeads(pool: Lead[] = mockLeads): Lead[] {
   const urgencyOrder = { high: 3, medium: 2, low: 1 } as const;
-  return [...mockLeads].sort((a, b) => {
+  return [...pool].sort((a, b) => {
     const u = urgencyOrder[b.urgency] - urgencyOrder[a.urgency];
     if (u !== 0) return u;
     return b.lastMessageTime.getTime() - a.lastMessageTime.getTime();
   });
 }
 
-export function getTopQueue(limit = 10): Lead[] {
-  return getPrioritizedLeads().slice(0, limit);
+export function getTopQueue(limit = 10, pool: Lead[] = mockLeads): Lead[] {
+  return getPrioritizedLeads(pool).slice(0, limit);
 }
 
 export function getLeadById(id: string): Lead | undefined {
@@ -367,6 +369,5 @@ export function leadPropertyList(lead: Lead): LeadPropertyInterest[] {
 
 export function channelLabel(ch: Message["channel"]): string {
   if (ch === "email") return "Email";
-  if (ch === "text") return "SMS";
-  return "WhatsApp";
+  return "SMS";
 }

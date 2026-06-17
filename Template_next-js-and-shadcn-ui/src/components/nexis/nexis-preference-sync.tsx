@@ -26,11 +26,6 @@ function mergeInboxUrl(sp: URLSearchParams, prefs: ReturnType<typeof readNexisPr
     p.set("cards", "plain");
     changed = true;
   }
-  const ch = prefs.inboxChannel;
-  if (!p.has("channel") && ch && ch !== "all") {
-    p.set("channel", ch);
-    changed = true;
-  }
   const chip = prefs.inboxChip;
   if (!p.has("inbox") && chip && chip !== "all") {
     p.set("inbox", chip);
@@ -64,14 +59,6 @@ export function NexisPreferenceSync() {
 
   useLayoutEffect(() => {
     const prefs = readNexisPreferences();
-    if (pathname === "/today") {
-      const { p, changed } = mergeTodayUrl(sp, prefs);
-      if (changed) {
-        const q = p.toString();
-        router.replace(q ? `/today?${q}` : "/today");
-      }
-      return;
-    }
     if (pathname === "/inbox") {
       const { p, changed } = mergeInboxUrl(sp, prefs);
       if (changed) {
@@ -90,13 +77,6 @@ export function NexisPreferenceSync() {
   }, [pathname, router, sp]);
 
   useEffect(() => {
-    if (pathname === "/today") {
-      writeNexisPreferences({
-        todayView: sp.get("view") === "hub" ? "hub" : "queue",
-        todayCardsPlain: sp.get("cards") === "plain",
-      });
-      return;
-    }
     if (pathname === "/inbox") {
       writeNexisPreferences({
         inboxCardsPlain: sp.get("cards") === "plain",

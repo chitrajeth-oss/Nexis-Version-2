@@ -8,6 +8,7 @@ import type { CmaWorkspaceModel } from "@/data/cma-workspace";
 import { formatCmaPrice } from "@/data/cma-workspace";
 import { writeNexisPreferences } from "@/lib/nexis-preferences";
 import type { NexisPreferences } from "@/lib/nexis-preferences";
+import { leadDetailPath } from "@/lib/nexis/lead-routes";
 
 function fmtDate(iso: string) {
   const d = new Date(iso + "T12:00:00");
@@ -110,7 +111,7 @@ export function NexisCmaWorkspace({
               <button type="button" className="nexis-cma-btn-ink" title="V1 placeholder">
                 Property interested
               </button>
-              <Link href={`/lead/${model.backLeadId}`} className="nexis-cma-link-back">
+              <Link href={leadDetailPath(model.backLeadId)} className="nexis-cma-link-back">
                 Back to the conversation
               </Link>
             </div>
