@@ -5,52 +5,129 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 import { NexisCopy } from "@/components/nexis/nexis-copy";
-import type { Lead } from "@/data/leads";
-import { replySubjectFromOriginal } from "@/lib/gmail/gmail-reply-mime";
+import type { Lead, Message } from "@/data/leads";
+import { parseEmailContent } from "@/lib/nexis/email-message-view";
 import type { LeadGmailContext } from "@/lib/nexis/lead-gmail-context";
-import { buildSuggestedEmailReply } from "@/lib/nexis/suggested-email-reply";
+import { readReplyTemplate } from "@/lib/nexis/reply-template";
+import { buildSuggestedEmailReply, suggestedReplySubject } from "@/lib/nexis/suggested-email-reply";
 
-function draftStorageKey(leadId: string): string {
-  return `nexis-reply-draft-${leadId}`;
+function draftStorageKey(leadId: string, messageId?: string | null): string {
+  return messageId ? `nexis-reply-draft-${leadId}-${messageId}` : `nexis-reply-draft-${leadId}`;
 }
 
 export type NexisLeadReplyComposerProps = {
   lead: Lead;
   gmailContext: LeadGmailContext | null;
+  replyToMessage?: Message | null;
   suggestedBody?: string;
+  replySubject?: string;
+  /** Reply to selected thread, or compose a new email to the contact. */
+  variant?: "reply" | "new";
   /** Hide external Gmail thread link (inbox thread view). */
   hideGmailLink?: boolean;
   /** Flat section inside detail-email rail (no outer card chrome). */
   embedded?: boolean;
 };
 
+function newEmailBody(lead: Lead): string {
+  const first = lead.name.trim().split(/\s+/)[0] || "there";
+  return `Hi ${first},\n\n\n\nBest,\nAgent`;
+}
+
 export function NexisLeadReplyComposer({
   lead,
   gmailContext,
+  replyToMessage = null,
   suggestedBody,
+  replySubject,
+  variant = "reply",
   hideGmailLink = false,
   embedded = false,
 }: NexisLeadReplyComposerProps) {
   const router = useRouter();
-  const defaultBody = suggestedBody ?? buildSuggestedEmailReply(lead);
-  const subject = replySubjectFromOriginal(gmailContext?.subject);
+  const isNewEmail = variant === "new";
+  const defaultBody = isNewEmail ? newEmailBody(lead) : (suggestedBody ?? buildSuggestedEmailReply(lead, replyToMessage));
+  const replyLineSubject = replySubject ?? suggestedReplySubject(replyToMessage, gmailContext?.subject);
+  const draftKey = isNewEmail ? `nexis-new-email-draft-${lead.id}` : draftStorageKey(lead.id, replyToMessage?.id);
 
+  const [subject, setSubject] = useState("");
   const [body, setBody] = useState(defaultBody);
+  const [drafting, setDrafting] = useState(false);
   const [sendEnabled, setSendEnabled] = useState<boolean | null>(null);
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
   useEffect(() => {
-    setBody(defaultBody);
     setStatus(null);
     if (typeof window === "undefined") {
       return;
     }
-    const saved = window.localStorage.getItem(draftStorageKey(lead.id));
+
+    const saved = window.localStorage.getItem(draftKey);
     if (saved) {
-      setBody(saved);
+      if (isNewEmail) {
+        try {
+          const parsed = JSON.parse(saved) as { subject?: string; body?: string };
+          setSubject(parsed.subject ?? "");
+          setBody(parsed.body ?? defaultBody);
+        } catch {
+          setSubject("");
+          setBody(saved);
+        }
+      } else {
+        setBody(saved);
+      }
+      return;
     }
-  }, [lead.id, defaultBody]);
+
+    if (isNewEmail) {
+      setSubject("");
+      setBody(defaultBody);
+      return;
+    }
+
+    setBody(defaultBody);
+
+    if (!replyToMessage) {
+      return;
+    }
+
+    const { subject: emailSubject, body: emailBody } = parseEmailContent(replyToMessage);
+    let cancelled = false;
+    setDrafting(true);
+
+    void (async () => {
+      try {
+        const res = await fetch("/api/nexis/ai-draft", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            leadName: lead.name,
+            propertyInterest: lead.propertyInterest,
+            stage: lead.stage,
+            subject: emailSubject,
+            inboundBody: emailBody,
+            agentTemplate: readReplyTemplate(),
+          }),
+        });
+        const json = (await res.json()) as { draft?: string; error?: string };
+        if (!cancelled && json.draft?.trim()) {
+          setBody(json.draft.trim());
+        }
+      } catch {
+        /* keep defaultBody fallback */
+      } finally {
+        if (!cancelled) {
+          setDrafting(false);
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [draftKey, defaultBody, isNewEmail, lead.name, lead.propertyInterest, lead.stage, replyToMessage, variant]);
 
   useEffect(() => {
     void (async () => {
@@ -66,10 +143,33 @@ export function NexisLeadReplyComposer({
 
   const saveDraft = useCallback(() => {
     if (typeof window !== "undefined") {
-      window.localStorage.setItem(draftStorageKey(lead.id), body);
+      if (isNewEmail) {
+        window.localStorage.setItem(draftKey, JSON.stringify({ subject, body }));
+      } else {
+        window.localStorage.setItem(draftKey, body);
+      }
     }
     setStatus({ type: "ok", text: "Draft saved on this device." });
-  }, [lead.id, body]);
+  }, [body, draftKey, isNewEmail, subject]);
+
+  const sendNewEmail = useCallback(() => {
+    const params = new URLSearchParams();
+    if (subject.trim()) {
+      params.set("subject", subject);
+    }
+    if (body.trim()) {
+      params.set("body", body);
+    }
+    const query = params.toString();
+    const mailto = query ? `mailto:${lead.email}?${query}` : `mailto:${lead.email}`;
+    const anchor = document.createElement("a");
+    anchor.href = mailto;
+    anchor.style.display = "none";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setStatus({ type: "ok", text: "Opening your email app to send." });
+  }, [body, lead.email, subject]);
 
   const sendReply = useCallback(async () => {
     if (!gmailContext) {
@@ -97,7 +197,7 @@ export function NexisLeadReplyComposer({
           lead_id: lead.id,
           conversation_id: gmailContext.conversationId,
           body: textToSend,
-          subject,
+          subject: replyLineSubject,
         }),
       });
       const json = (await res.json()) as { ok?: boolean; error?: string; message?: string; warning?: string };
@@ -108,7 +208,7 @@ export function NexisLeadReplyComposer({
       }
 
       if (typeof window !== "undefined") {
-        window.localStorage.removeItem(draftStorageKey(lead.id));
+        window.localStorage.removeItem(draftKey);
       }
       setStatus({
         type: "ok",
@@ -120,34 +220,63 @@ export function NexisLeadReplyComposer({
     } finally {
       setSending(false);
     }
-  }, [body, gmailContext, lead.id, router, sendEnabled, subject]);
+  }, [body, draftKey, gmailContext, lead.id, replyLineSubject, router, sendEnabled]);
 
-  const canSend = Boolean(gmailContext) && sendEnabled === true && !sending;
+  const canSendReply = Boolean(gmailContext) && sendEnabled === true && !sending;
+  const canSendNew = Boolean(lead.email.trim()) && Boolean(body.trim()) && !sending;
 
   const draftFields = (
     <>
       <div className={embedded ? "nexis-lead-reply__head" : "nexis-lead-ws__card-head"}>
-        <h2 className={embedded ? "nexis-lead-reply__title" : "nexis-lead-ws__card-title"}>Reply - AI Draft</h2>
+        <h2 className={embedded ? "nexis-lead-reply__title" : "nexis-lead-ws__card-title"}>
+          {isNewEmail ? "Compose" : "Reply - AI Draft"}
+        </h2>
         <p className={embedded ? "nexis-lead-reply__sub muted" : "nexis-lead-ws__card-sub muted"}>
-          Review and edit, then send from Nexis — never auto-sent.
+          {isNewEmail
+            ? `New email to ${lead.name}`
+            : drafting
+              ? "AI Agent is drafting a custom reply…"
+              : "Review and edit, then send from Nexis — never auto-sent."}
         </p>
       </div>
 
-      {sendEnabled === false ? (
-        <p className="nexis-lead-reply__warn">
-          Reconnect Gmail to enable reply sending.{" "}
-          <Link href="/settings" className="link-teal">
-            Settings
-          </Link>
-        </p>
-      ) : null}
-
-      {!gmailContext ? (
-        <p className="muted nexis-lead-reply__hint">No synced Gmail thread yet. Use Settings → Sync Gmail, then return here.</p>
+      {isNewEmail ? (
+        <>
+          <p className="muted nexis-lead-reply__meta">
+            <span className="nexis-lead-reply__meta-label">To:</span> {lead.name} &lt;{lead.email}&gt;
+          </p>
+          <label className="nexis-lead-compose__field">
+            <span className="nexis-lead-compose__label muted">Subject</span>
+            <input
+              type="text"
+              className="nexis-lead-compose__subject"
+              value={subject}
+              onChange={(event) => setSubject(event.target.value)}
+              placeholder="Email subject"
+              aria-label="Email subject"
+              disabled={sending}
+            />
+          </label>
+        </>
       ) : (
-        <p className="muted nexis-lead-reply__meta">
-          <span className="nexis-lead-reply__meta-label">Subject:</span> {subject}
-        </p>
+        <>
+          {sendEnabled === false ? (
+            <p className="nexis-lead-reply__warn">
+              Reconnect Gmail to enable reply sending.{" "}
+              <Link href="/settings" className="link-teal">
+                Settings
+              </Link>
+            </p>
+          ) : null}
+
+          {!gmailContext ? (
+            <p className="muted nexis-lead-reply__hint">No synced Gmail thread yet. Use Settings → Sync Gmail, then return here.</p>
+          ) : (
+            <p className="muted nexis-lead-reply__meta">
+              <span className="nexis-lead-reply__meta-label">Subject:</span> {replyLineSubject}
+            </p>
+          )}
+        </>
       )}
 
       <textarea
@@ -155,8 +284,9 @@ export function NexisLeadReplyComposer({
         rows={embedded ? 3 : 8}
         value={body}
         onChange={(e) => setBody(e.target.value)}
-        aria-label="Reply AI draft"
-        disabled={sending}
+        aria-label={isNewEmail ? "New email body" : "Reply AI draft"}
+        disabled={sending || (!isNewEmail && drafting)}
+        placeholder={isNewEmail ? "Write your message…" : undefined}
       />
     </>
   );
@@ -164,9 +294,15 @@ export function NexisLeadReplyComposer({
   const actionFooter = (
     <>
       <div className="nexis-lead-reply__actions">
-        <button type="button" className="nexis-lead-ws__primary-btn" disabled={!canSend} onClick={() => void sendReply()}>
-          {sending ? "Sending…" : "Send Reply"}
-        </button>
+        {isNewEmail ? (
+          <button type="button" className="nexis-lead-ws__primary-btn" disabled={!canSendNew} onClick={sendNewEmail}>
+            Send email
+          </button>
+        ) : (
+          <button type="button" className="nexis-lead-ws__primary-btn" disabled={!canSendReply} onClick={() => void sendReply()}>
+            {sending ? "Sending…" : "Send Reply"}
+          </button>
+        )}
         <button type="button" className="nexis-lead-ws__ghost-btn" disabled={sending} onClick={saveDraft}>
           Save Draft
         </button>

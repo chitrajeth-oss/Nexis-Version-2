@@ -19,13 +19,8 @@ export function NexisFollowUpHub({ leads, threads, emptyMessage, loadError }: Ne
   return (
     <div className="nexis-inbox-page nexis-follow-up-page">
       <div className="nexis-today-hero nexis-follow-up-page__hero">
-        <h1 className="nexis-today-hero-title">Follow-ups</h1>
+        <h1 className="nexis-today-hero-title">Follow-up ({followUpCount})</h1>
         <div className="nexis-follow-up-page__hero-bar">
-          <p className="title-line nexis-today-hub-hero-sub nexis-follow-up-page__hero-sub">
-            {followUpCount > 0
-              ? `${followUpCount} email${followUpCount === 1 ? "" : "s"} waiting for your response.`
-              : "No emails need a follow-up right now."}
-          </p>
           <Link href="/inbox" className="nexis-follow-up-page__back">
             Back to Inbox
           </Link>
@@ -45,12 +40,12 @@ export function NexisFollowUpHub({ leads, threads, emptyMessage, loadError }: Ne
               <div className="nexis-hub-panel-head">
                 <div className="nexis-hub-panel-title">Emails to respond</div>
                 <p className="nexis-hub-panel-sub muted">
-                  One row per lead whose latest email is still waiting for your reply.
+                  One row per inbound email still waiting for your reply.
                 </p>
               </div>
               <div className="nexis-hub-panel-body nexis-hub-panel-body--inbox">
                 {threads.length > 0 ? (
-                  <NexisInboxCardsClient threads={threads} channel="all" inboxChip="followup" embedded />
+                  <NexisInboxCardsClient threads={threads} leads={leads} channel="all" inboxChip="followup" embedded />
                 ) : (
                   <p className="muted nexis-inbox-thread-empty">No follow-up emails right now — you&apos;re caught up.</p>
                 )}

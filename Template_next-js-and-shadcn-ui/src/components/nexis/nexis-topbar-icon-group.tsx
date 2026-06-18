@@ -6,38 +6,31 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useInboxReadKeys } from "@/components/nexis/nexis-inbox-unread-ui";
 import { NexisFaqContent } from "@/components/nexis/nexis-faq-content";
 import {
-  countUnreadInboxThreads,
   INBOX_REFRESH_EVENT,
   INBOX_THREAD_READ_EVENT,
 } from "@/lib/nexis/inbox-read-state";
 
-type InboxUnreadThread = {
-  leadId: string;
-  messageId: string;
-  emailUnread: boolean;
-};
-
 function useInboxUnreadCount(): number {
   const readKeys = useInboxReadKeys();
-  const [threads, setThreads] = useState<InboxUnreadThread[]>([]);
+  const [pendingUnreadKeys, setPendingUnreadKeys] = useState<string[]>([]);
 
-  const loadThreads = useCallback(async () => {
+  const loadUnread = useCallback(async () => {
     try {
       const res = await fetch("/api/nexis/inbox-unread", { credentials: "include" });
       if (!res.ok) {
-        setThreads([]);
+        setPendingUnreadKeys([]);
         return;
       }
-      const json = (await res.json()) as { threads?: InboxUnreadThread[] };
-      setThreads(json.threads ?? []);
+      const json = (await res.json()) as { pendingUnreadKeys?: string[] };
+      setPendingUnreadKeys(json.pendingUnreadKeys ?? []);
     } catch {
-      setThreads([]);
+      setPendingUnreadKeys([]);
     }
   }, []);
 
   useEffect(() => {
-    void loadThreads();
-    const refresh = () => void loadThreads();
+    void loadUnread();
+    const refresh = () => void loadUnread();
     window.addEventListener(INBOX_REFRESH_EVENT, refresh);
     window.addEventListener(INBOX_THREAD_READ_EVENT, refresh);
     window.addEventListener("focus", refresh);
@@ -46,9 +39,9 @@ function useInboxUnreadCount(): number {
       window.removeEventListener(INBOX_THREAD_READ_EVENT, refresh);
       window.removeEventListener("focus", refresh);
     };
-  }, [loadThreads]);
+  }, [loadUnread]);
 
-  return countUnreadInboxThreads(threads, readKeys);
+  return pendingUnreadKeys.filter((key) => !readKeys.has(key)).length;
 }
 
 export function NexisTopbarIconGroup() {

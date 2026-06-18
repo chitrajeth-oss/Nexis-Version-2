@@ -276,8 +276,8 @@ function SidebarBrand() {
 function SidebarManagement() {
   const pathname = usePathname();
   const rows: { href: string; label: string; icon: ReactNode; active: boolean }[] = [
-    { href: "/faq", label: "FAQ", icon: <IconHelpMgmt />, active: pathname === "/faq" },
     { href: "/settings", label: "Settings", icon: <IconGearMgmt />, active: pathname === "/settings" },
+    { href: "/faq", label: "FAQ", icon: <IconHelpMgmt />, active: pathname === "/faq" },
     { href: "/members", label: "Members", icon: <IconMembersMgmt />, active: pathname.startsWith("/members") },
     { href: "/upgrade", label: "Upgrade", icon: <IconUpgradeMgmt />, active: pathname.startsWith("/upgrade") },
   ];
@@ -322,7 +322,19 @@ function TopbarBrandAffordance() {
   );
 }
 
-export function NexisChrome({ children, fontClassName }: { children: ReactNode; fontClassName: string }) {
+export function NexisChrome({
+  children,
+  fontClassName,
+  ownerWelcomeName = "Agent",
+  ownerUserName = "Agent",
+  ownerEmail = null,
+}: {
+  children: ReactNode;
+  fontClassName: string;
+  ownerWelcomeName?: string;
+  ownerUserName?: string;
+  ownerEmail?: string | null;
+}) {
   return (
     <div className={`nexis-app ${fontClassName}`}>
       <aside className="sidebar" aria-label="Main navigation">
@@ -361,11 +373,11 @@ export function NexisChrome({ children, fontClassName }: { children: ReactNode; 
           </div>
           <div className="sidebar-user">
             <div className="sidebar-user-avatar" aria-hidden>
-              N
+              {ownerWelcomeName.charAt(0).toUpperCase()}
             </div>
             <div className="sidebar-user-text">
-              <div className="sidebar-user-name">Mani Dev Ai</div>
-              <div className="sidebar-user-email muted">hello@manidevai.com</div>
+              <div className="sidebar-user-name">{ownerUserName}</div>
+              <div className="sidebar-user-email muted">{ownerEmail ?? "Connect Gmail in Settings"}</div>
             </div>
             <button type="button" className="sidebar-user-menu" aria-label="Account menu" title="V1 placeholder">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

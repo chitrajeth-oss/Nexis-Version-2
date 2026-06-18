@@ -58,15 +58,22 @@ export async function refreshGoogleAccessToken(params: {
   };
 }
 
-export async function fetchGooglePrimaryEmail(accessToken: string): Promise<string | null> {
+export async function fetchGoogleUserInfo(
+  accessToken: string,
+): Promise<{ email: string | null; name: string | null }> {
   const res = await fetch("https://www.googleapis.com/oauth2/v2/userinfo", {
     headers: { Authorization: `Bearer ${accessToken}` },
   });
   if (!res.ok) {
-    return null;
+    return { email: null, name: null };
   }
-  const json = (await res.json()) as { email?: string };
-  return json.email ?? null;
+  const json = (await res.json()) as { email?: string; name?: string };
+  return { email: json.email ?? null, name: json.name ?? null };
+}
+
+export async function fetchGooglePrimaryEmail(accessToken: string): Promise<string | null> {
+  const info = await fetchGoogleUserInfo(accessToken);
+  return info.email;
 }
 
 /** Primary mailbox address; works with `gmail.readonly` (unlike userinfo, which often needs extra scopes). */

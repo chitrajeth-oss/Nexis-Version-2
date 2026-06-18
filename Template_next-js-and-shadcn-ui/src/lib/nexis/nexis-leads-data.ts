@@ -11,6 +11,7 @@ import {
   type NexisMsgRow,
 } from "@/lib/nexis/nexis-lead-mapper";
 import { allowLocalLeadsStore, loadLocalLeadsForDashboard, loadLocalInboxThreads, resolveLocalLeadById } from "@/lib/nexis/local-leads-store";
+import { resolveNexisOwnerDisplayName } from "@/lib/nexis/nexis-owner-profile";
 import { buildInboxThreadRows, dedupeLeadsByEmail, type InboxThreadRow } from "@/lib/nexis/inbox-thread-rows";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
@@ -29,6 +30,7 @@ export type NexisLeadsLoadResult = {
   usingMockFallback: boolean;
   loadError: string | null;
   gmailConnected: boolean;
+  ownerDisplayName: string | null;
 };
 
 type LeadRow = NexisLeadRow;
@@ -302,18 +304,26 @@ async function buildInboxThreadsFromConversations(
   );
 }
 
-function packageDashboardLoad(
-  result: Omit<NexisLeadsLoadResult, "leads" | "inboxThreads"> & {
+async function packageDashboardLoad(
+  result: Omit<NexisLeadsLoadResult, "leads" | "inboxThreads" | "ownerDisplayName"> & {
     leads: Lead[];
     inboxThreads: InboxThreadRow[];
+    ownerDisplayName?: string | null;
   },
-): NexisLeadsLoadResult {
+): Promise<NexisLeadsLoadResult> {
   const leads = dedupeLeadsByEmail(result.leads);
   leads.sort((a, b) => b.lastMessageTime.getTime() - a.lastMessageTime.getTime());
+  const ownerDisplayName =
+    result.ownerDisplayName !== undefined
+      ? result.ownerDisplayName
+      : result.ownerId
+        ? await resolveNexisOwnerDisplayName(result.ownerId)
+        : null;
   return {
     ...result,
     leads,
     inboxThreads: result.inboxThreads,
+    ownerDisplayName,
   };
 }
 
@@ -325,6 +335,7 @@ const EMPTY_LOAD: Omit<NexisLeadsLoadResult, "ownerId"> = {
   usingMockFallback: false,
   loadError: null,
   gmailConnected: false,
+  ownerDisplayName: null,
 };
 
 /**
@@ -349,7 +360,7 @@ export async function loadNexisLeadsForDashboard(): Promise<NexisLeadsLoadResult
   if (!reachable.ok && allowLocalLeadsStore()) {
     const local = await loadLocalLeadsForDashboard(ownerId);
     const inboxThreads = await loadLocalInboxThreads(ownerId);
-    return packageDashboardLoad({
+    return await packageDashboardLoad({
       leads: local.leads,
       inboxThreads,
       ownerId,
@@ -369,7 +380,7 @@ export async function loadNexisLeadsForDashboard(): Promise<NexisLeadsLoadResult
     if (allowLocalLeadsStore()) {
       const local = await loadLocalLeadsForDashboard(ownerId);
       const inboxThreads = await loadLocalInboxThreads(ownerId);
-      return packageDashboardLoad({
+      return await packageDashboardLoad({
         leads: local.leads,
         inboxThreads,
         ownerId,
@@ -395,7 +406,7 @@ export async function loadNexisLeadsForDashboard(): Promise<NexisLeadsLoadResult
     if (allowLocalLeadsStore()) {
       const local = await loadLocalLeadsForDashboard(ownerId);
       const inboxThreads = await loadLocalInboxThreads(ownerId);
-      return packageDashboardLoad({
+      return await packageDashboardLoad({
         leads: local.leads,
         inboxThreads,
         ownerId,
@@ -432,7 +443,7 @@ export async function loadNexisLeadsForDashboard(): Promise<NexisLeadsLoadResult
       hydrateLeadsWithMessages(supabase, eligible),
       loadSupabaseInboxThreads(supabase, eligible),
     ]);
-    return packageDashboardLoad({
+    return await packageDashboardLoad({
       leads,
       inboxThreads,
       ownerId,
@@ -444,7 +455,7 @@ export async function loadNexisLeadsForDashboard(): Promise<NexisLeadsLoadResult
     });
   } catch (e) {
     const message = e instanceof Error ? e.message : "Failed to load messages";
-    return packageDashboardLoad({
+    return await packageDashboardLoad({
       leads: eligible.map((row) => mapLeadRowToLead(row, [])),
       inboxThreads: [],
       ownerId,

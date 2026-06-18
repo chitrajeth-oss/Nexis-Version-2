@@ -4,15 +4,19 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 
+import { NexisChatThread } from "@/components/nexis/nexis-chat-thread";
+import { NexisComposePopup } from "@/components/nexis/nexis-compose-popup";
+import { NexisEmailDeleteButton } from "@/components/nexis/nexis-email-delete-button";
 import { NexisLeadDetailRail } from "@/components/nexis/nexis-lead-detail-rail";
 import { NexisPanelBackButton } from "@/components/nexis/nexis-panel-back-button";
 import type { Lead, Message } from "@/data/leads";
 import { channelLabel, mockLeads } from "@/data/leads";
 import { useAgentNotes } from "@/lib/nexis/use-agent-notes";
 import { emailRowsForLead, formatInboxLeadHeading } from "@/lib/nexis/contacts-view";
-import { channelRowsForLead, channelThreadHeading, normalizeLeadDates, withChannelDemoMessages } from "@/lib/nexis/channel-demo-messages";
+import { chatMessagesForLead, normalizeLeadDates, withChannelDemoMessages } from "@/lib/nexis/channel-demo-messages";
 import type { LeadGmailContext } from "@/lib/nexis/lead-gmail-context";
 import { isContactsContext, leadEmailDetailPath } from "@/lib/nexis/lead-routes";
+import { oneLineSnippet } from "@/lib/nexis/inbox-thread-rows";
 
 export type DetailEmailTab = "all" | "email" | "text" | "whatsapp" | "agent-notes" | "documents";
 
@@ -51,19 +55,10 @@ function sortedMessages(messages: Message[]): Message[] {
   return [...messages].sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime());
 }
 
-function ActivityChannelIcon({ channel }: { channel: Message["channel"] }) {
-  if (channel === "email") {
-    return (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-        <rect x="3" y="5" width="18" height="14" rx="1" />
-        <path d="M3 7l9 6 9-6" />
-      </svg>
-    );
-  }
-
+function IconCompose() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-      <path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4z" strokeLinejoin="round" />
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+      <path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -94,8 +89,24 @@ export function NexisLeadWorkspace({
   const displayLead = useMemo(() => normalizeLeadDates(lead), [lead]);
   const messages = useMemo(() => sortedMessages(withChannelDemoMessages(displayLead)), [displayLead]);
   const emailRows = useMemo(() => emailRowsForLead(displayLead), [displayLead]);
-  const textRows = useMemo(() => channelRowsForLead(displayLead, "text"), [displayLead]);
+  const textChatMessages = useMemo(() => chatMessagesForLead(displayLead, "text"), [displayLead]);
+  const whatsappChatMessages = useMemo(() => chatMessagesForLead(displayLead, "whatsapp"), [displayLead]);
   const { notes: agentNotes } = useAgentNotes(lead.id, lead.notes);
+  const [hiddenRowIds, setHiddenRowIds] = useState<Set<string>>(() => new Set());
+  const [composeOpen, setComposeOpen] = useState(false);
+
+  const visibleEmailRows = useMemo(
+    () => emailRows.filter((row) => !hiddenRowIds.has(row.id)),
+    [emailRows, hiddenRowIds],
+  );
+
+  const hideRow = useCallback((rowId: string) => {
+    setHiddenRowIds((prev) => {
+      const next = new Set(prev);
+      next.add(rowId);
+      return next;
+    });
+  }, []);
 
   const stampFormatter = useMemo(
     () =>
@@ -109,6 +120,10 @@ export function NexisLeadWorkspace({
     [],
   );
 
+  const handleCompose = useCallback(() => {
+    setComposeOpen(true);
+  }, []);
+
   const setTab = useCallback(
     (next: DetailEmailTab) => {
       const params = new URLSearchParams(searchParams.toString());
@@ -121,27 +136,33 @@ export function NexisLeadWorkspace({
 
   const renderEmailThreadList = () => (
     <>
-      <h2 className="nexis-contacts__emails-h">Emails ({emailRows.length})</h2>
-      {emailRows.length === 0 ? (
+      <h2 className="nexis-contacts__emails-h">Emails ({visibleEmailRows.length})</h2>
+      {visibleEmailRows.length === 0 ? (
         <p className="muted">No Gmail messages synced for this contact yet.</p>
       ) : (
         <ul className="nexis-contacts__email-list">
-          {emailRows.map((row) => (
+          {visibleEmailRows.map((row) => (
             <li key={row.id} className="nexis-contacts__email-item nexis-detail-email-thread-item nexis-detail-email-thread-item--no-reply">
+              <div className="nexis-contacts__email-avatar" aria-hidden>
+                {row.initials}
+              </div>
               <Link
                 href={leadEmailDetailPath(lead.id, row.id, emailFrom)}
-                className="nexis-detail-email-thread-item__main nexis-detail-email-thread-item__main--full"
+                className="nexis-detail-email-thread-item__main nexis-detail-email-thread-item__main--full nexis-detail-email-thread-item__main--content-only"
               >
-                <div className="nexis-contacts__email-avatar" aria-hidden>
-                  {row.initials}
-                </div>
                 <div className="nexis-contacts__email-main">
                   <div className="nexis-contacts__email-top">
                     <div className="nexis-contacts__email-top-main">
                       <span className="nexis-contacts__email-from">{row.sender}</span>
                       <span className="nexis-contacts__email-to muted">{row.toLine}</span>
                     </div>
-                    <span className="nexis-contacts__email-time muted">{row.occurredAt}</span>
+                    <div className="nexis-contacts__email-top-actions">
+                      <span className="nexis-contacts__email-time muted">{row.occurredAt}</span>
+                      <NexisEmailDeleteButton
+                        label={`Delete email from ${row.sender}`}
+                        onDelete={() => hideRow(row.id)}
+                      />
+                    </div>
                   </div>
                   <div className="nexis-contacts__email-subject">{row.subject}</div>
                   <div className="nexis-contacts__email-preview muted">{row.preview}</div>
@@ -154,87 +175,48 @@ export function NexisLeadWorkspace({
     </>
   );
 
-  const renderChannelThreadList = (heading: string, rows: ReturnType<typeof channelRowsForLead>, demoNote: string) => (
-    <>
-      <h2 className="nexis-contacts__emails-h">
-        {heading} ({rows.length})
-      </h2>
-      <p className="muted nexis-detail-email-panel__demo-note">{demoNote}</p>
-      <ul className="nexis-contacts__email-list">
-        {rows.map((row) => (
-          <li key={row.id} className="nexis-contacts__email-item nexis-detail-email-thread-item nexis-detail-email-thread-item--no-reply">
-            <div className="nexis-detail-email-thread-item__main nexis-detail-email-thread-item__main--static nexis-detail-email-thread-item__main--full">
-              <div className="nexis-contacts__email-avatar" aria-hidden>
-                {row.initials}
-              </div>
-              <div className="nexis-contacts__email-main">
-                <div className="nexis-contacts__email-top">
-                  <div className="nexis-contacts__email-top-main">
-                    <span className="nexis-contacts__email-from">{row.sender}</span>
-                    <span className="nexis-contacts__email-to muted">{row.toLine}</span>
-                  </div>
-                  <span className="nexis-contacts__email-time muted">{row.occurredAt}</span>
-                </div>
-                <div className="nexis-contacts__email-preview muted">{row.preview}</div>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </>
+  const renderChatThread = (variant: "text" | "whatsapp", items: Message[]) => (
+    <NexisChatThread lead={displayLead} messages={items.filter((msg) => !hiddenRowIds.has(msg.id))} variant={variant} />
   );
 
-  const renderTextThreadList = () =>
-    renderChannelThreadList(
-      channelThreadHeading(),
-      textRows,
-      "V1 demo thread — sample SMS for layout preview.",
-    );
-
-  const renderWhatsAppThreadList = () =>
-    renderChannelThreadList(
-      "WhatsApp messages",
-      textRows,
-      "V1 demo thread — sample WhatsApp for layout preview.",
-    );
-
   const renderMessageTimeline = (items: Message[]) => {
-    if (!items.length) {
+    const visibleItems = items.filter((msg) => !hiddenRowIds.has(msg.id));
+
+    if (!visibleItems.length) {
       return <p className="muted nexis-detail-email-panel__empty">No messages for this channel yet.</p>;
     }
     return (
       <ul className="nexis-detail-email-panel__timeline">
-        {items.map((msg) => {
+        {visibleItems.map((msg) => {
           const senderName = msg.from === "lead" ? lead.name : "You";
           const body = activityBodyText(msg.content);
           const isEmptyBody = body === "(no body)";
+          const preview = isEmptyBody ? body : oneLineSnippet(body);
 
           return (
             <li key={msg.id} className="nexis-detail-email-panel__timeline-item">
               <article className="nexis-detail-email-panel__timeline-card">
-                <div className="nexis-detail-email-panel__timeline-top">
-                  <span
-                    className={`nexis-detail-email-panel__timeline-icon nexis-detail-email-panel__timeline-icon--${msg.channel}`}
-                    aria-hidden
-                  >
-                    <ActivityChannelIcon channel={msg.channel} />
-                  </span>
-                  <div className="nexis-detail-email-panel__timeline-main">
-                    <div className="nexis-detail-email-panel__timeline-title-row">
-                      <div className="nexis-detail-email-panel__timeline-title">
-                        <span className="nexis-detail-email-panel__timeline-channel">{channelLabel(msg.channel)}</span>
-                        <span className="nexis-detail-email-panel__timeline-sender">{senderName}</span>
-                      </div>
+                <div className="nexis-detail-email-panel__timeline-main">
+                  <div className="nexis-detail-email-panel__timeline-title-row">
+                    <div className="nexis-detail-email-panel__timeline-title">
+                      <span className="nexis-detail-email-panel__timeline-channel">{channelLabel(msg.channel)}</span>
+                      <span className="nexis-detail-email-panel__timeline-sender">{senderName}</span>
+                    </div>
+                    <div className="nexis-contacts__email-top-actions">
                       <time className="nexis-detail-email-panel__timeline-ts" dateTime={msg.timestamp.toISOString()}>
                         {stampFormatter.format(msg.timestamp)}
                       </time>
+                      <NexisEmailDeleteButton
+                        label={`Delete message from ${senderName}`}
+                        onDelete={() => hideRow(msg.id)}
+                      />
                     </div>
-                    <p
-                      className={`nexis-detail-email-panel__timeline-body${isEmptyBody ? " nexis-detail-email-panel__timeline-body--empty" : ""}`}
-                    >
-                      {body}
-                    </p>
                   </div>
+                  <p
+                    className={`nexis-detail-email-panel__timeline-body${isEmptyBody ? " nexis-detail-email-panel__timeline-body--empty" : ""}`}
+                  >
+                    {preview}
+                  </p>
                 </div>
               </article>
             </li>
@@ -270,7 +252,6 @@ export function NexisLeadWorkspace({
         return (
           <>
             <h2 className="nexis-detail-email-panel__panel-title">Notes</h2>
-            <p className="muted nexis-detail-email-panel__panel-sub">Notes written by you for this contact.</p>
             {renderAgentNotesList()}
           </>
         );
@@ -281,24 +262,25 @@ export function NexisLeadWorkspace({
             <p className="muted">No documents attached for this contact (V1 placeholder).</p>
           </>
         );
-      case "all":
+      case "all": {
+        const visibleCount = messages.filter((msg) => !hiddenRowIds.has(msg.id)).length;
         return (
           <>
-            <h2 className="nexis-detail-email-panel__panel-title">All activity</h2>
-            <p className="muted nexis-detail-email-panel__panel-sub">
-              {messages.length} message{messages.length === 1 ? "" : "s"} across email and SMS.
-            </p>
+            <h2 className="nexis-detail-email-panel__panel-title">All activity ({visibleCount})</h2>
             {renderMessageTimeline(messages)}
           </>
         );
+      }
       case "text":
-        return renderTextThreadList();
+        return renderChatThread("text", textChatMessages);
       case "whatsapp":
-        return renderWhatsAppThreadList();
+        return renderChatThread("whatsapp", whatsappChatMessages);
       default:
         return null;
     }
   };
+
+  const isChatTab = tab === "text" || tab === "whatsapp";
 
   return (
     <div className="nexis-detail-email-page nexis-main-tint">
@@ -306,13 +288,15 @@ export function NexisLeadWorkspace({
         <div className="nexis-detail-email-page__head-row">
           <div>
             <h2>{formatInboxLeadHeading(displayLead.name)}</h2>
-            <p className="muted">Unified threads across Gmail, SMS, and WhatsApp (V1 mock data).</p>
           </div>
         </div>
       </header>
 
-      <div className="nexis-detail-email-layout nexis-detail-email-layout--inbox">
-        <section className="nexis-contacts__panel card nexis-detail-email-panel__main-panel" aria-label="Thread content">
+      <div className="nexis-detail-email-layout nexis-detail-email-layout--inbox nexis-detail-email-layout--inbox-focus">
+        <section
+          className="nexis-contacts__panel card nexis-detail-email-panel__main-panel nexis-detail-email-panel__main-panel--inbox"
+          aria-label="Thread content"
+        >
           <div className="nexis-detail-email-panel__tabs-bar">
             <div className="nexis-contacts__tabs nexis-detail-email-panel__tabs" role="tablist" aria-label="Contact thread filters">
               {DETAIL_TABS.map((t) => (
@@ -327,15 +311,31 @@ export function NexisLeadWorkspace({
                   {t.label}
                 </button>
               ))}
+              <button
+                type="button"
+                className="nexis-detail-email-panel__compose-btn"
+                aria-label="Compose email"
+                title="Compose a new email to this contact"
+                onClick={handleCompose}
+              >
+                <IconCompose />
+                <span>Compose</span>
+              </button>
             </div>
             <NexisPanelBackButton />
           </div>
 
-          <div className="nexis-contacts__tab-body nexis-detail-email-panel__tab-body">{renderMainPanel()}</div>
+          <div
+            className={`nexis-contacts__tab-body nexis-detail-email-panel__tab-body${isChatTab ? " nexis-detail-email-panel__tab-body--chat" : " nexis-detail-email-panel__tab-body--scroll"}`}
+          >
+            {renderMainPanel()}
+          </div>
         </section>
 
         <NexisLeadDetailRail lead={lead} gmailContext={gmailContext} />
       </div>
+
+      <NexisComposePopup lead={lead} open={composeOpen} onClose={() => setComposeOpen(false)} />
     </div>
   );
 }

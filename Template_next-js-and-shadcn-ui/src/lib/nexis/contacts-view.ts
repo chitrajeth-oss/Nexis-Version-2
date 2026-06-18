@@ -1,4 +1,5 @@
 import type { Lead, Message } from "@/data/leads";
+import { oneLineSnippet } from "@/lib/nexis/inbox-thread-rows";
 
 export type ContactEmailRow = {
   id: string;
@@ -128,7 +129,7 @@ export function mapMessageToEmailRow(msg: Message, lead: Lead): ContactEmailRow 
     sender,
     toLine,
     subject,
-    preview: preview || "—",
+    preview: oneLineSnippet(preview || "—") || "—",
     initials: contactInitials(sender),
     occurredAt: formatThreadEmailTimestamp(msg.timestamp),
   };

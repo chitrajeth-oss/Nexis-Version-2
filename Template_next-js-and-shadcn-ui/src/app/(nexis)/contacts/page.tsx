@@ -24,7 +24,7 @@ export default async function ContactsPage({
       <div className="nexis-page-head" style={{ marginBottom: 16 }}>
         <h2>Leads (Contacts)</h2>
         <p className="muted" style={{ margin: 0 }}>
-          Profile, contact info, and Gmail activity.
+          Profile, contact info, and message.
         </p>
       </div>
       <NexisContactsWorkspace leads={load.leads} initialLeadId={initialLeadId} />

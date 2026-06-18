@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 
+import type { Lead } from "@/data/leads";
+import { countNewMessages, isUnreadNewMessageThread, pendingResponseMessageIds } from "@/lib/nexis/dashboard-kpi";
 import {
-  countUnreadInboxThreads,
   INBOX_THREAD_READ_EVENT,
   readInboxThreadKeysFromSession,
   type InboxThreadReadDetail,
@@ -41,7 +42,7 @@ export function useInboxReadKeys(): Set<string> {
 
 export function NexisInboxUnreadFlag({ inboxThreads }: { inboxThreads: InboxThreadRow[] }) {
   const readKeys = useInboxReadKeys();
-  const unreadCount = countUnreadInboxThreads(inboxThreads, readKeys);
+  const unreadCount = countNewMessages(inboxThreads, [], readKeys);
 
   return (
     <span
@@ -65,15 +66,17 @@ export function NexisInboxUnreadFlag({ inboxThreads }: { inboxThreads: InboxThre
 
 export function NexisInboxNewMessagesKpi({
   inboxThreads,
-  gmailCount,
-  smsCount,
+  leads,
+  emailThreadCount,
+  smsThreadCount,
 }: {
   inboxThreads: InboxThreadRow[];
-  gmailCount: number;
-  smsCount: number;
+  leads: Lead[];
+  emailThreadCount: number;
+  smsThreadCount: number;
 }) {
   const readKeys = useInboxReadKeys();
-  const unreadCount = countUnreadInboxThreads(inboxThreads, readKeys);
+  const unreadCount = countNewMessages(inboxThreads, leads, readKeys);
 
   return (
     <div
@@ -87,19 +90,21 @@ export function NexisInboxNewMessagesKpi({
           </span>
         ) : null}
       </div>
-      <div className="nexis-hub-stat-sub muted">Unified Gmail + SMS capture</div>
+      <div className="nexis-hub-stat-sub muted">Unified Email + SMS capture</div>
       <div className="nexis-hub-stat-value">{unreadCount}</div>
       <div className="nexis-hub-stat-footer">
-        <span className="nexis-pill nexis-pill-ref-neutral">Email {gmailCount}</span>
-        <span className="nexis-pill nexis-pill-ref-neutral">SMS {smsCount}</span>
+        <span className="nexis-pill nexis-pill-ref-neutral">Email {emailThreadCount}</span>
+        <span className="nexis-pill nexis-pill-ref-neutral">SMS {smsThreadCount}</span>
       </div>
     </div>
   );
 }
 
-export function useInboxThreadDisplayUnread(thread: InboxThreadRow, readKeys: Set<string>): boolean {
-  if (!thread.emailUnread) {
-    return false;
-  }
-  return !readKeys.has(`${thread.leadId}:${thread.messageId}`);
+export function useInboxThreadDisplayUnread(
+  thread: InboxThreadRow,
+  readKeys: Set<string>,
+  lead?: Lead,
+  pendingIds?: Set<string>,
+): boolean {
+  return isUnreadNewMessageThread(thread, lead, readKeys, pendingIds);
 }

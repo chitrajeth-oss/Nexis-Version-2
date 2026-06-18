@@ -6,11 +6,11 @@ import { useCallback, useMemo, useState } from "react";
 
 import { NexisCopy } from "@/components/nexis/nexis-copy";
 import { NexisLeadReplyComposer } from "@/components/nexis/nexis-lead-reply-composer";
-import type { Lead } from "@/data/leads";
+import type { Lead, Message } from "@/data/leads";
 import { useAgentNotes } from "@/lib/nexis/use-agent-notes";
 import { contactInitials, sourceLabel, statusBadgeLabel } from "@/lib/nexis/contacts-view";
 import type { LeadGmailContext } from "@/lib/nexis/lead-gmail-context";
-import { buildSuggestedEmailReply } from "@/lib/nexis/suggested-email-reply";
+import { buildSuggestedEmailReply, suggestedReplySubject } from "@/lib/nexis/suggested-email-reply";
 
 function IconBack() {
   return (
@@ -63,18 +63,29 @@ function formatLastActivity(d: Date): string {
 export function NexisLeadDetailRail({
   lead,
   gmailContext = null,
+  replyToMessage = null,
   showReply = false,
+  composerVariant = "reply",
   showLatestNotes = true,
 }: {
   lead: Lead;
   gmailContext?: LeadGmailContext | null;
+  replyToMessage?: Message | null;
   showReply?: boolean;
+  composerVariant?: "reply" | "new";
   showLatestNotes?: boolean;
 }) {
   const router = useRouter();
   const contactsHref = `/contacts?id=${encodeURIComponent(lead.id)}`;
   const badge = statusBadgeLabel(lead.status);
-  const suggestedEmail = useMemo(() => buildSuggestedEmailReply(lead), [lead]);
+  const suggestedEmail = useMemo(
+    () => buildSuggestedEmailReply(lead, replyToMessage),
+    [lead, replyToMessage],
+  );
+  const replySubject = useMemo(
+    () => suggestedReplySubject(replyToMessage, gmailContext?.subject),
+    [replyToMessage, gmailContext?.subject],
+  );
 
   const { notes: agentNotes, saveNote } = useAgentNotes(lead.id, lead.notes);
   const [noteDraft, setNoteDraft] = useState("");
@@ -92,7 +103,7 @@ export function NexisLeadDetailRail({
     [],
   );
 
-  const latestNotes = agentNotes.slice(0, 3);
+  const latestNote = agentNotes[0] ?? null;
 
   const saveAgentNote = useCallback(() => {
     saveNote(noteDraft);
@@ -233,7 +244,10 @@ export function NexisLeadDetailRail({
           <NexisLeadReplyComposer
             lead={lead}
             gmailContext={gmailContext}
+            replyToMessage={replyToMessage}
             suggestedBody={suggestedEmail}
+            replySubject={replySubject}
+            variant={composerVariant}
             hideGmailLink
             embedded
           />
@@ -243,19 +257,15 @@ export function NexisLeadDetailRail({
       {showLatestNotes ? (
         <section className="card nexis-detail-email-panel__rail-section nexis-detail-email-panel__latest-notes">
           <h2 className="nexis-detail-email-panel__section-title">Latest Notes</h2>
-          {latestNotes.length === 0 ? (
-            <p className="muted nexis-detail-email-panel__latest-empty">No notes yet.</p>
+          {latestNote ? (
+            <div className="nexis-detail-email-panel__latest-item">
+              <div className="muted nexis-detail-email-panel__latest-meta">
+                {stampFormatter.format(new Date(latestNote.createdAt))}
+              </div>
+              <p>{latestNote.content}</p>
+            </div>
           ) : (
-            <ul className="nexis-detail-email-panel__latest-list">
-              {latestNotes.map((note) => (
-                <li key={note.id} className="nexis-detail-email-panel__latest-item">
-                  <div className="muted nexis-detail-email-panel__latest-meta">
-                    {stampFormatter.format(new Date(note.createdAt))}
-                  </div>
-                  <p>{note.content}</p>
-                </li>
-              ))}
-            </ul>
+            <p className="muted nexis-detail-email-panel__latest-empty">No notes yet.</p>
           )}
         </section>
       ) : null}

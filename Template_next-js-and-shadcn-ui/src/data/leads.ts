@@ -4,6 +4,13 @@ export interface Message {
   timestamp: Date;
   from: "lead" | "agent";
   channel: "email" | "text";
+  /** Gmail conversation row — scopes follow-up detection per thread. */
+  conversationId?: string;
+  /** Quoted reply shown inside chat bubbles (SMS / WhatsApp). */
+  replyTo?: {
+    author: string;
+    text: string;
+  };
 }
 
 export type LeadStage = "new" | "active" | "follow-up" | "qualified";

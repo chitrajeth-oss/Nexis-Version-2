@@ -8,6 +8,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 export type GmailConnectionRecord = {
   owner_id: string;
   google_email: string | null;
+  display_name?: string | null;
   refresh_token: string;
   access_token: string;
   token_expires_at: string | null;
@@ -109,7 +110,11 @@ async function upsertSupabaseConnection(
   record: Omit<GmailConnectionRecord, "owner_id">,
 ): Promise<void> {
   const { error: profileError } = await supabase.from("profiles").upsert(
-    { id: ownerId, updated_at: new Date().toISOString() },
+    {
+      id: ownerId,
+      display_name: record.display_name ?? null,
+      updated_at: new Date().toISOString(),
+    },
     { onConflict: "id" },
   );
   if (profileError) {

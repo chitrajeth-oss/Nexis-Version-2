@@ -43,6 +43,7 @@ export default async function InboxPage({
       <NexisTodayHub
         leads={load.leads}
         inboxThreads={load.inboxThreads}
+        ownerDisplayName={load.ownerDisplayName}
         emptyMessage={emptyMessage}
         loadError={load.loadError}
         channel={channel}

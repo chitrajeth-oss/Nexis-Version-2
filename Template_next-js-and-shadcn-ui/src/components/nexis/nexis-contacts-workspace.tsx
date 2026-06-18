@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { NexisLeadsEmptyState } from "@/components/nexis/nexis-leads-empty-state";
-import type { Lead } from "@/data/leads";
+import { NexisLeadsEmptyState } from "@/components/nexis/nexis-leads-empty-state";import type { Lead } from "@/data/leads";
 import {
   contactInitials,
   mapLeadToListItem,
@@ -64,6 +63,36 @@ function IconSearch() {
   );
 }
 
+function IconTrash() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+      <path d="M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M10 11v6M14 11v6M6 7l1 12a1 1 0 001 1h8a1 1 0 001-1l1-12" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function IconAddContact({ size = 26 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden>
+      <circle cx="9.5" cy="8" r="3" fill="currentColor" />
+      <path d="M4.5 18.5c0-2.8 2.2-5 5-5s5 2.2 5 5" fill="currentColor" />
+      <path d="M17.5 9v4.5M15.25 11.25h4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function AddContactButton({ className = "" }: { className?: string }) {  return (
+    <button
+      type="button"
+      className={`nexis-contacts__head-icon${className ? ` ${className}` : ""}`}
+      aria-label="Add contact"
+      title="Add contact (V1 preview)"
+    >
+      <IconAddContact />
+    </button>
+  );
+}
+
 function IconContactSilhouette() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden>
@@ -102,14 +131,19 @@ function contactsPageHref(leadId: string): string {
 export function NexisContactsWorkspace({ leads, initialLeadId }: NexisContactsWorkspaceProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(initialLeadId ?? null);
+  const [removedIds, setRemovedIds] = useState<Set<string>>(() => new Set());
 
   useEffect(() => {
     setSelectedId(initialLeadId ?? null);
   }, [initialLeadId]);
+  const visibleLeads = useMemo(
+    () => leads.filter((lead) => !removedIds.has(lead.id)),
+    [leads, removedIds],
+  );
 
   const filteredLeads = useMemo(() => {
-    return leads.filter((lead) => matchesContactSearch(lead, searchQuery));
-  }, [leads, searchQuery]);
+    return visibleLeads.filter((lead) => matchesContactSearch(lead, searchQuery));
+  }, [visibleLeads, searchQuery]);
 
   const listItems = useMemo(() => filteredLeads.map(mapLeadToListItem), [filteredLeads]);
 
@@ -127,6 +161,16 @@ export function NexisContactsWorkspace({ leads, initialLeadId }: NexisContactsWo
     setSelectedId(leadId);
   }, []);
 
+  const removeLead = useCallback(
+    (leadId: string) => {
+      setRemovedIds((prev) => new Set(prev).add(leadId));
+      if (selectedId === leadId) {
+        const remaining = visibleLeads.filter((lead) => lead.id !== leadId);
+        setSelectedId(remaining[0]?.id ?? null);
+      }
+    },
+    [selectedId, visibleLeads],
+  );
   const contactThreadHref = useCallback((lead: Lead) => leadContactThreadPath(lead), []);
 
   if (!leads.length) {
@@ -158,8 +202,12 @@ export function NexisContactsWorkspace({ leads, initialLeadId }: NexisContactsWo
       <div className="nexis-contacts__layout nexis-contacts__layout--with-rail">
         <aside className="nexis-contacts__rail card" aria-label="Contact List">
           <div className="nexis-contacts__rail-head muted">
-            Contact List ({listItems.length}
-            {searchQuery.trim() ? ` of ${leads.length}` : ""})
+            <span className="nexis-contacts__rail-head-label nexis-contacts__rail-head-label--inline-add">
+              Contact List ({listItems.length}
+              {searchQuery.trim() ? ` of ${visibleLeads.length}` : ""})
+              <span className="nexis-contacts__rail-head-icons">
+                <AddContactButton />
+              </span>            </span>
           </div>
           {listItems.length === 0 ? (
             <p className="muted nexis-contacts__rail-empty">No leads match your search.</p>
@@ -172,8 +220,7 @@ export function NexisContactsWorkspace({ leads, initialLeadId }: NexisContactsWo
                     key={item.id}
                     className={`nexis-contacts__rail-row${active ? " nexis-contacts__rail-row--active" : ""}`}
                   >
-                    <Link
-                      href={contactsPageHref(item.id)}
+                    <Link                      href={contactsPageHref(item.id)}
                       scroll={false}
                       className="nexis-contacts__rail-item"
                       aria-current={active ? "true" : undefined}
@@ -188,6 +235,19 @@ export function NexisContactsWorkspace({ leads, initialLeadId }: NexisContactsWo
                         <span className="nexis-contacts__rail-email">{item.email}</span>
                       </span>
                     </Link>
+                    <button
+                      type="button"
+                      className="nexis-contacts__rail-delete"
+                      aria-label={`Delete ${item.name}`}
+                      title={`Delete ${item.name}`}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        removeLead(item.id);
+                      }}
+                    >
+                      <IconTrash />
+                    </button>
                   </li>
                 );
               })}

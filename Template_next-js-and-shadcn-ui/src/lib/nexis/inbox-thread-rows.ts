@@ -32,7 +32,7 @@ function messageTimeMs(timestamp: Date | string): number {
   return new Date(timestamp).getTime();
 }
 
-function oneLineSnippet(text: string, max = 120): string {
+export function oneLineSnippet(text: string, max = 120): string {
   const flat = text.replace(/\s+/g, " ").trim();
   if (flat.length <= max) {
     return flat;
@@ -111,7 +111,7 @@ export function buildInboxThreadRows(
       snippet: body || latest.content,
       occurredAt: new Date(latest.timestamp),
       messageId: latest.id,
-      emailUnread: conv.emailUnread === true,
+      emailUnread: conv.emailUnread === true && latest.from === "lead",
       channel: "email",
     });
   }

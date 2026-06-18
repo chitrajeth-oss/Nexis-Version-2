@@ -2151,10 +2151,10 @@
 .nexis-app .nexis-today-hero-title {
   margin: 0 0 6px;
   font-size: 28px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-slate);
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .nexis-app .nexis-today-hero-sub {
@@ -2328,7 +2328,23 @@
 }
 
 .nexis-app .nexis-queue-card-row--head {
-  align-items: baseline;
+  align-items: center;
+}
+
+.nexis-app .nexis-queue-card-row--head .nexis-contacts__email-top-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 2px;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.nexis-app .nexis-queue-card-row--head .nexis-contacts__email-top-actions .nexis-queue-card-ts {
+  flex-shrink: 0;
+  max-width: none;
+  white-space: nowrap;
+  text-align: right;
 }
 
 .nexis-app .nexis-queue-card-body .nexis-queue-card-name {
@@ -2337,6 +2353,10 @@
   color: var(--text-slate);
   line-height: 1.25;
   min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .nexis-app .nexis-queue-card-row--head .nexis-queue-card-ts {
@@ -2415,8 +2435,8 @@
     text-align: left;
   }
 
-  .nexis-app .nexis-queue-card-row--head .nexis-queue-card-ts {
-    max-width: 55%;
+  .nexis-app .nexis-queue-card-row--head .nexis-contacts__email-top-actions .nexis-queue-card-ts {
+    max-width: none;
   }
 }
 
@@ -3028,15 +3048,10 @@
 .nexis-app .nexis-follow-up-page__hero-bar {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 20px;
   width: 100%;
   max-width: 920px;
-}
-
-.nexis-app .nexis-follow-up-page__hero-sub {
-  margin: 0;
-  min-width: 0;
 }
 
 .nexis-app .nexis-follow-up-page__content {
@@ -3324,12 +3339,21 @@
 
 .nexis-app .nexis-inbox-page .nexis-today-hero {
   margin-top: 0;
-  margin-bottom: 8px;
+  margin-bottom: 16px;
 }
 
 .nexis-app .nexis-inbox-page .nexis-today-hero-title {
   margin-top: 0;
   margin-bottom: 4px;
+  text-align: left;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.nexis-app .nexis-inbox-page .nexis-today-hub-hero-sub {
+  text-align: left;
+  margin-left: 0;
+  padding-left: 0;
 }
 
 .nexis-app .nexis-inbox-route {
@@ -3732,6 +3756,26 @@
   background: rgba(66, 91, 118, 0.95);
   border-left-color: var(--teal);
   color: #fff;
+}
+
+/* V1 preview pages — sample layout only; block in-page controls */
+.nexis-app .nexis-v1-preview-surface button,
+.nexis-app .nexis-v1-preview-surface a[href],
+.nexis-app .nexis-v1-preview-surface input,
+.nexis-app .nexis-v1-preview-surface select,
+.nexis-app .nexis-v1-preview-surface textarea,
+.nexis-app .nexis-v1-preview-surface label,
+.nexis-app .nexis-v1-preview-surface [role="button"],
+.nexis-app .nexis-v1-preview-surface [role="tab"] {
+  pointer-events: none;
+  cursor: default;
+}
+
+.nexis-app .nexis-v1-preview-surface [role="button"]:focus-visible,
+.nexis-app .nexis-v1-preview-surface button:focus-visible,
+.nexis-app .nexis-v1-preview-surface a:focus-visible {
+  outline: none;
+  box-shadow: none;
 }
 
 /* Comps / CMA workspace — Option A: Classic (default). Option B: add .nexis-cma-page--premium */
@@ -5093,6 +5137,34 @@
   font-size: 12px;
 }
 
+.nexis-app .nexis-lead-compose__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.nexis-app .nexis-lead-compose__label {
+  font-size: 12px;
+}
+
+.nexis-app .nexis-lead-compose__subject {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  border: 1px solid var(--border-input);
+  border-radius: 10px;
+  font-family: inherit;
+  background: #fbfcfd;
+}
+
+.nexis-app .nexis-lead-compose__subject:focus {
+  outline: 2px solid rgba(0, 164, 189, 0.25);
+  outline-offset: 1px;
+}
+
 .nexis-app .nexis-lead-reply__status {
   margin: 10px 0 0;
   font-size: 12px;
@@ -6232,6 +6304,403 @@
   max-width: 480px;
 }
 
+.nexis-app .nexis-contacts__rail-head-label--inline-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nexis-app .nexis-contacts__rail-head-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nexis-app .nexis-contacts__head-icon,
+.nexis-app .nexis-contacts__add-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  line-height: 0;
+  transition: color 0.12s ease;
+}
+
+.nexis-app .nexis-contacts__head-icon:hover:not(:disabled),
+.nexis-app .nexis-contacts__add-icon:hover {
+  color: var(--teal);
+}
+
+.nexis-app .nexis-contacts__head-icon:disabled {
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.nexis-app .nexis-contacts__head-icon--compose svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+.nexis-app .nexis-contacts__compose-icon-img {
+  display: block;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.nexis-app .nexis-contacts__head-icon--compose:hover:not(:disabled) .nexis-contacts__compose-icon-img {
+  opacity: 0.82;
+}
+
+.nexis-app .nexis-contacts__head-icon--compose:disabled .nexis-contacts__compose-icon-img {
+  opacity: 0.32;
+}
+
+.nexis-app .nexis-contacts__head-icon:focus-visible,
+.nexis-app .nexis-contacts__add-icon:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 164, 189, 0.25);
+  border-radius: 4px;
+}
+
+.nexis-app .nexis-contacts__compose-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.nexis-app .nexis-contacts__compose-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: rgba(15, 23, 42, 0.42);
+  cursor: pointer;
+}
+
+.nexis-app .nexis-contacts__compose-modal {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 560px);
+  max-height: min(88vh, 720px);
+  overflow: auto;
+  padding: 16px 18px 18px;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.18);
+}
+
+.nexis-app .nexis-contacts__compose-modal .nexis-lead-ws__card {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  background: transparent;
+}
+
+.nexis-app .nexis-contacts__compose-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.nexis-app .nexis-contacts__compose-modal-close:hover {
+  color: var(--text-slate);
+  background: #f1f5f9;
+}
+
+/* Gmail-style floating compose popup */
+.nexis-app .nexis-compose-popup {
+  position: fixed;
+  right: 24px;
+  bottom: 0;
+  z-index: 1300;
+  display: flex;
+  flex-direction: column;
+  width: min(100vw - 32px, 560px);
+  max-height: min(78vh, 640px);
+  border-radius: 8px 8px 0 0;
+  background: var(--panel-white);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+}
+
+.nexis-app .nexis-compose-popup--expanded {
+  width: min(100vw - 32px, 720px);
+  max-height: min(88vh, 760px);
+}
+
+.nexis-app .nexis-compose-popup--minimized {
+  max-height: none;
+}
+
+.nexis-app .nexis-compose-popup__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 8px 0 16px;
+  background: #f1f5fb;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.nexis-app .nexis-compose-popup__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-compose-popup__window-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nexis-app .nexis-compose-popup__win-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.nexis-app .nexis-compose-popup__win-btn:hover {
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-compose-popup__fields {
+  border-bottom: 1px solid #e8edf3;
+}
+
+.nexis-app .nexis-compose-popup__row {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.nexis-app .nexis-compose-popup__row:last-child {
+  border-bottom: none;
+}
+
+.nexis-app .nexis-compose-popup__row-label {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.nexis-app .nexis-compose-popup__row-value {
+  font-size: 13px;
+  color: var(--text-slate);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nexis-app .nexis-compose-popup__cc-bcc {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nexis-app .nexis-compose-popup__cc-link {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.nexis-app .nexis-compose-popup__cc-link:hover {
+  color: var(--teal);
+}
+
+.nexis-app .nexis-compose-popup__inline-input {
+  width: 100%;
+  margin: 0;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: var(--text-slate);
+  font-size: 13px;
+  outline: none;
+}
+
+.nexis-app .nexis-compose-popup__body {
+  flex: 1 1 auto;
+  min-height: 220px;
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
+  border: none;
+  resize: none;
+  background: var(--panel-white);
+  color: var(--text-slate);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  outline: none;
+}
+
+.nexis-app .nexis-compose-popup__ai {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.nexis-app .nexis-compose-popup__ai-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #64748b;
+}
+
+.nexis-app .nexis-compose-popup__ai-input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-slate);
+  font-size: 13px;
+  outline: none;
+}
+
+.nexis-app .nexis-compose-popup__ai-input::placeholder {
+  color: #94a3b8;
+}
+
+.nexis-app .nexis-compose-popup__ai-status {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.nexis-app .nexis-compose-popup__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px 12px;
+  border-top: 1px solid #eef2f6;
+}
+
+.nexis-app .nexis-compose-popup__toolbar-left,
+.nexis-app .nexis-compose-popup__toolbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nexis-app .nexis-compose-popup__send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  height: 32px;
+  margin: 0 8px 0 0;
+  padding: 0 18px;
+  border: none;
+  border-radius: 18px;
+  background: #1a73e8;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nexis-app .nexis-compose-popup__send:hover:not(:disabled) {
+  background: #1765cc;
+}
+
+.nexis-app .nexis-compose-popup__send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nexis-app .nexis-compose-popup__tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0 6px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #64748b;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.nexis-app .nexis-compose-popup__tool:hover:not(:disabled) {
+  background: #f1f5f9;
+  color: var(--text-slate);
+}
+
+.nexis-app .nexis-compose-popup__tool:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nexis-app .nexis-compose-popup__tool--ai {
+  color: var(--teal);
+}
+
+.nexis-app .nexis-compose-popup__status {
+  margin: 0;
+  padding: 0 16px 12px;
+  font-size: 12px;
+}
+
 .nexis-app .nexis-contacts__rail-empty {
   margin: 8px 4px 0;
   font-size: 13px;
@@ -6403,6 +6872,10 @@
   padding: 0 4px;
 }
 
+.nexis-app .nexis-contacts__rail-head-label {
+  min-width: 0;
+}
+
 .nexis-app .nexis-contacts__rail-list {
   list-style: none;
   margin: 0;
@@ -6437,13 +6910,47 @@
   box-shadow: inset 3px 0 0 var(--teal);
 }
 
-.nexis-app .nexis-contacts__rail-checkbox {
-  width: 15px;
-  height: 15px;
+.nexis-app .nexis-contacts__rail-checkbox,
+.nexis-app .nexis-contacts__list-select {
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
   margin: 0;
   accent-color: var(--teal);
   cursor: pointer;
+}
+
+.nexis-app .nexis-contacts__list-select {
+  border-radius: 4px;
+}
+
+.nexis-app .nexis-contacts__rail-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition:
+    color 0.12s ease,
+    background 0.12s ease;
+}
+
+.nexis-app .nexis-contacts__rail-delete:hover {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+
+.nexis-app .nexis-contacts__rail-delete:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);
 }
 
 .nexis-app .nexis-contacts__rail-item {
@@ -6545,7 +7052,7 @@
 
 .nexis-app .nexis-contacts__email-top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 4px;
@@ -6562,11 +7069,48 @@
 
 .nexis-app .nexis-contacts__email-time {
   flex-shrink: 0;
-  margin-left: 12px;
+  margin-left: 0;
   font-size: 11px;
   white-space: nowrap;
   text-align: right;
   line-height: 1.35;
+}
+
+.nexis-app .nexis-contacts__email-top-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 2px;
+  margin-left: 12px;
+}
+
+.nexis-app .nexis-contacts__email-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition:
+    color 0.12s ease,
+    background 0.12s ease;
+}
+
+.nexis-app .nexis-contacts__email-delete:hover {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+
+.nexis-app .nexis-contacts__email-delete:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);
 }
 
 .nexis-app .nexis-contacts__profile {
@@ -7023,9 +7567,23 @@
 
 .nexis-app .nexis-contacts__email-item {
   display: flex;
+  align-items: flex-start;
   gap: 12px;
   padding: 14px 0;
   border-bottom: 1px solid var(--border);
+}
+
+.nexis-app .nexis-contacts__email-leading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.nexis-app .nexis-contacts__email-checkbox {
+  align-self: center;
+  flex-shrink: 0;
 }
 
 .nexis-app .nexis-contacts__email-item:last-child {
@@ -7034,17 +7592,17 @@
 
 .nexis-app .nexis-contacts__email-avatar {
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  background: #e8eef4;
-  font-size: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e8edf3;
+  font-size: 11px;
   font-weight: 700;
   color: #475569;
   display: grid;
   place-items: center;
   overflow: hidden;
-  border: 1px solid var(--border-input);
+  border: 1px solid #d8e0ea;
 }
 
 .nexis-app .nexis-contacts__email-avatar img {
@@ -7078,6 +7636,11 @@
 .nexis-app .nexis-contacts__email-preview {
   font-size: 12px;
   line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .nexis-app .nexis-contacts__placeholder {
@@ -7210,6 +7773,8 @@
 }
 
 .nexis-app .nexis-detail-email-panel__main-panel {
+  display: flex;
+  flex-direction: column;
   min-height: 520px;
 }
 
@@ -7237,7 +7802,8 @@
 }
 
 .nexis-app .nexis-detail-email-thread-item__main--full {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
 }
 
 .nexis-app .nexis-detail-email-thread-item__main--static {
@@ -7245,7 +7811,9 @@
 }
 
 .nexis-app .nexis-detail-email-thread-item--no-reply {
-  display: block;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
   padding-right: 0;
 }
 
@@ -7256,6 +7824,317 @@
 
 .nexis-app .nexis-detail-email-panel__tab-body {
   min-height: 420px;
+}
+
+/* Lead inbox: fill workspace height on every tab; scroll inside tab body */
+.nexis-app .nexis-detail-email-layout--inbox-focus {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.nexis-app .nexis-detail-email-panel__main-panel--inbox {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.nexis-app .nexis-detail-email-panel__main-panel--inbox .nexis-detail-email-panel__tabs-bar {
+  flex-shrink: 0;
+}
+
+.nexis-app .nexis-detail-email-layout--inbox-focus > .nexis-detail-email-rail {
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.nexis-app .nexis-contacts__tab-body.nexis-detail-email-panel__tab-body--scroll,
+.nexis-app .nexis-detail-email-panel__tab-body--scroll {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Text / WhatsApp: inner message list scrolls; composer pinned at bottom */
+.nexis-app .nexis-detail-email-panel__tab-body--chat {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* WhatsApp / SMS chat thread */
+.nexis-app .nexis-chat-thread {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  background: #efeae2;
+}
+
+.nexis-app .nexis-chat-thread--text {
+  background: #eef1f4;
+}
+
+.nexis-app .nexis-chat-thread__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 16px 12px;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.35) 0 1px, transparent 1px),
+    radial-gradient(circle at 80% 60%, rgba(255, 255, 255, 0.28) 0 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.nexis-app .nexis-chat-thread__messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nexis-app .nexis-chat-thread__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 82%;
+}
+
+.nexis-app .nexis-chat-thread__row--in {
+  align-self: flex-start;
+}
+
+.nexis-app .nexis-chat-thread__row--out {
+  align-self: flex-end;
+  margin-left: auto;
+}
+
+.nexis-app .nexis-chat-thread__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #d8dee8;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nexis-app .nexis-chat-thread__bubble-wrap {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.nexis-app .nexis-chat-thread__sender-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 4px 2px;
+  font-size: 12px;
+}
+
+.nexis-app .nexis-chat-thread__sender-name {
+  font-weight: 600;
+}
+
+.nexis-app .nexis-chat-thread__sender-phone {
+  font-size: 11px;
+}
+
+.nexis-app .nexis-chat-thread__bubble {
+  position: relative;
+  padding: 8px 10px 6px;
+  border-radius: 10px;
+  box-shadow: 0 1px 1px rgba(15, 23, 42, 0.08);
+}
+
+.nexis-app .nexis-chat-thread__bubble--in {
+  background: #fff;
+  border-top-left-radius: 2px;
+}
+
+.nexis-app .nexis-chat-thread__bubble--out.nexis-chat-thread__bubble--whatsapp {
+  background: #d9fdd3;
+  border-top-right-radius: 2px;
+}
+
+.nexis-app .nexis-chat-thread__bubble--out.nexis-chat-thread__bubble--text {
+  background: #dbeafe;
+  border-top-right-radius: 2px;
+}
+
+.nexis-app .nexis-chat-thread__quote {
+  display: grid;
+  grid-template-columns: 4px 1fr;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.nexis-app .nexis-chat-thread__quote-bar {
+  display: block;
+  width: 4px;
+  border-radius: 999px;
+}
+
+.nexis-app .nexis-chat-thread__quote-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nexis-app .nexis-chat-thread__quote-author {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nexis-app .nexis-chat-thread__quote-text {
+  font-size: 12px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nexis-app .nexis-chat-thread__text {
+  margin: 0;
+  color: var(--text-slate);
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.nexis-app .nexis-chat-thread__link {
+  color: #1d6fb8;
+  text-decoration: underline;
+}
+
+.nexis-app .nexis-chat-thread__meta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  width: 100%;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.nexis-app .nexis-chat-thread__checks {
+  color: #53bdeb;
+}
+
+.nexis-app .nexis-chat-thread__jump {
+  position: absolute;
+  right: 18px;
+  bottom: 78px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
+  color: #64748b;
+  cursor: pointer;
+}
+
+.nexis-app .nexis-chat-thread__composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 10px 12px;
+  background: #f7f8fa;
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.nexis-app .nexis-chat-thread__composer-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #64748b;
+  font-size: 22px;
+  line-height: 1;
+  cursor: not-allowed;
+}
+
+.nexis-app .nexis-chat-thread__input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+}
+
+.nexis-app .nexis-chat-thread__emoji {
+  color: #94a3b8;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.nexis-app .nexis-chat-thread__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-slate);
+  font-size: 14px;
+  outline: none;
+}
+
+.nexis-app .nexis-chat-thread__input::placeholder {
+  color: #94a3b8;
+}
+
+.nexis-app .nexis-chat-thread__empty {
+  padding: 24px 18px;
+}
+
+.nexis-app .nexis-chat-thread__end {
+  height: 1px;
 }
 
 .nexis-app .nexis-detail-email-thread-split {
@@ -7295,9 +8174,13 @@
   max-height: min(68vh, 720px);
 }
 
+.nexis-app .nexis-detail-email-thread-item__main--content-only {
+  padding-top: 2px;
+}
+
 .nexis-app .nexis-detail-email-thread-item {
-  align-items: stretch;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 12px;
   padding-right: 4px;
 }
 
@@ -7634,13 +8517,13 @@
 .nexis-app .nexis-detail-email-panel__mail-toolbar {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 0;
   flex-shrink: 0;
 }
 
 .nexis-app .nexis-detail-email-panel__tool-btn {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border: none;
   border-radius: 999px;
   background: transparent;
@@ -7657,6 +8540,99 @@
 .nexis-app .nexis-detail-email-panel__tool-btn:hover {
   background: #f0f4f8;
   color: var(--text-slate);
+}
+
+.nexis-app .nexis-detail-email-panel__tool-btn--delete:hover {
+  background: rgba(220, 38, 38, 0.08);
+  color: #dc2626;
+}
+
+.nexis-app .nexis-detail-email-panel__mail-meta-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.nexis-app .nexis-detail-email-panel__mail-meta-actions .nexis-detail-email-panel__mail-date {
+  margin-right: 4px;
+}
+
+.nexis-app .nexis-detail-email-panel__more-wrap {
+  position: relative;
+}
+
+.nexis-app .nexis-detail-email-panel__more-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 20;
+  min-width: 188px;
+  padding: 6px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-white);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.nexis-app .nexis-detail-email-panel__more-item {
+  display: block;
+  width: 100%;
+  padding: 9px 16px;
+  border: none;
+  background: transparent;
+  color: var(--text-slate);
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nexis-app .nexis-detail-email-panel__more-item:hover {
+  background: #f4f6f9;
+}
+
+.nexis-app .nexis-detail-email-panel__more-item--danger {
+  color: #dc2626;
+}
+
+.nexis-app .nexis-detail-email-panel__more-item--danger:hover {
+  background: #fef2f2;
+}
+
+.nexis-app .nexis-detail-email-panel__mail-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 4px;
+}
+
+.nexis-app .nexis-detail-email-panel__footer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 1px solid #d0d7e2;
+  border-radius: 999px;
+  background: var(--panel-white);
+  color: var(--text-slate);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.nexis-app .nexis-detail-email-panel__footer-btn:hover {
+  background: #f8fafc;
+  border-color: #b8c4d4;
 }
 
 .nexis-app .nexis-detail-email-panel__mail-meta {
@@ -8012,6 +8988,43 @@
   min-width: 0;
   border-bottom: none;
   background: transparent;
+  align-items: center;
+}
+
+.nexis-app .nexis-detail-email-panel__compose-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin: 6px 10px 6px 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--border-input);
+  border-radius: 999px;
+  background: var(--panel-white);
+  color: var(--text-label);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.12s ease,
+    border-color 0.12s ease,
+    background 0.12s ease;
+}
+
+.nexis-app .nexis-detail-email-panel__compose-btn:hover {
+  color: var(--text-slate);
+  border-color: #b8c4d4;
+  background: #f8fafc;
+}
+
+.nexis-app .nexis-detail-email-panel__compose-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 164, 189, 0.25);
+}
+
+.nexis-app .nexis-detail-email-panel__compose-btn svg {
+  flex-shrink: 0;
 }
 
 .nexis-app .nexis-detail-email-panel__tabs-bar .nexis-panel-back-btn {
@@ -8104,11 +9117,24 @@
 }
 
 .nexis-app .nexis-detail-email-panel__timeline-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--panel-white);
   box-shadow: var(--shadow-card);
   padding: 12px 14px;
+}
+
+.nexis-app .nexis-detail-email-panel__timeline-card .nexis-contacts__email-leading,
+.nexis-app .nexis-detail-email-panel__timeline-leading {
+  padding-top: 2px;
+}
+
+.nexis-app .nexis-detail-email-panel__timeline-card .nexis-detail-email-panel__timeline-main {
+  flex: 1;
+  min-width: 0;
 }
 
 .nexis-app .nexis-detail-email-panel__timeline-top {
@@ -8120,18 +9146,20 @@
 
 .nexis-app .nexis-detail-email-panel__timeline-icon {
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
-  border-radius: 8px;
-  background: #f1f5f9;
+  border-radius: 50%;
+  background: #e8edf3;
   color: #64748b;
+  border: 1px solid #d8e0ea;
 }
 
 .nexis-app .nexis-detail-email-panel__timeline-icon--email {
   color: #0f766e;
   background: #ecfdf5;
+  border-color: #bbf7d0;
 }
 
 .nexis-app .nexis-detail-email-panel__timeline-icon--text {
@@ -8146,7 +9174,7 @@
 
 .nexis-app .nexis-detail-email-panel__timeline-title-row {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 8px;
@@ -8191,8 +9219,11 @@
   font-size: 13px;
   line-height: 1.5;
   color: var(--text-slate);
-  white-space: pre-wrap;
-  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .nexis-app .nexis-detail-email-panel__timeline-body--empty {

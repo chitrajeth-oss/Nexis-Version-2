@@ -10,6 +10,7 @@ import {
   type SuiteTabId,
   resolveSuiteDetail,
 } from "@/data/property-interest";
+import { NexisV1PreviewSurface } from "@/components/nexis/nexis-v1-preview-surface";
 
 function IconDots() {
   return (
@@ -252,7 +253,7 @@ export function NexisPropertyInterestWorkspace() {
     .toUpperCase();
 
   return (
-    <div className="nexis-prop-int nexis-main-tint">
+    <NexisV1PreviewSurface className="nexis-prop-int nexis-main-tint">
       <div className="nexis-prop-int__split">
         <aside className="nexis-prop-int__rail" aria-label="Properties">
           <div className="nexis-prop-int__rail-panel">
@@ -460,6 +461,6 @@ export function NexisPropertyInterestWorkspace() {
           )}
         </div>
       </div>
-    </div>
+    </NexisV1PreviewSurface>
   );
 }

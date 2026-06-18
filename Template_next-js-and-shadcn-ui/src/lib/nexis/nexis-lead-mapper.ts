@@ -46,6 +46,7 @@ export function mapLeadRowToLead(row: NexisLeadRow, msgRows: NexisMsgRow[]): Lea
     timestamp: resolveMessageTimestamp(m) ?? rowCreated,
     from: m.direction === "outbound" ? "agent" : "lead",
     channel: "email",
+    conversationId: m.conversation_id,
   }));
 
   const latest = messages.length ? messages[messages.length - 1] : undefined;

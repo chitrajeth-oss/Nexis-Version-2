@@ -105,6 +105,75 @@ export function channelThreadHeading(): string {
   return "Text messages";
 }
 
+function demoWhatsAppThread(lead: Lead): Message[] {
+  const first = lead.name.split(" ")[0] || lead.name;
+  const mountStreetQuote = "still interested in that mount street unit?";
+
+  return [
+    {
+      id: `demo-wa-${lead.id}-1`,
+      content: mountStreetQuote,
+      timestamp: new Date(Date.now() - days(1) - hours(3)),
+      from: "agent",
+      channel: "text",
+    },
+    {
+      id: `demo-wa-${lead.id}-2`,
+      content: "And this one wants the info now, what do you think?",
+      timestamp: new Date(Date.now() - days(1) - hours(2) + minutes(7)),
+      from: "lead",
+      channel: "text",
+      replyTo: { author: "You", text: mountStreetQuote },
+    },
+    {
+      id: `demo-wa-${lead.id}-3`,
+      content: "https://www.zillow.com/homedetails/123-Mount-St-San-Francisco-CA",
+      timestamp: new Date(Date.now() - days(1) - hours(2) + minutes(9)),
+      from: "lead",
+      channel: "text",
+      replyTo: { author: "You", text: mountStreetQuote },
+    },
+    {
+      id: `demo-wa-${lead.id}-4`,
+      content: "Yes, I think we should send it over.",
+      timestamp: new Date(Date.now() - days(1) - hours(1)),
+      from: "agent",
+      channel: "text",
+    },
+    {
+      id: `demo-wa-${lead.id}-5`,
+      content: `Perfect — I'll draft something for ${first} and share it here.`,
+      timestamp: new Date(Date.now() - hours(20)),
+      from: "agent",
+      channel: "text",
+    },
+    {
+      id: `demo-wa-${lead.id}-6`,
+      content: "Sounds good. Let me know once it's sent.",
+      timestamp: new Date(Date.now() - hours(18)),
+      from: "lead",
+      channel: "text",
+    },
+  ];
+}
+
+function minutes(n: number): number {
+  return n * 60 * 1000;
+}
+
+/** Chronological chat messages for Text or WhatsApp tabs. */
+export function chatMessagesForLead(lead: Lead, mode: "text" | "whatsapp"): Message[] {
+  const normalized = normalizeLeadDates(lead);
+  const realText = normalized.messages.filter((message) => message.channel === "text");
+
+  if (mode === "text") {
+    const pool = realText.length > 0 ? realText : demoTextThread(lead);
+    return [...pool].sort((a, b) => messageTime(a) - messageTime(b));
+  }
+
+  return [...demoWhatsAppThread(lead)].sort((a, b) => messageTime(a) - messageTime(b));
+}
+
 /** V1 demo SMS rows for inbox when a lead has email only (Gmail sync). */
 export function demoSmsInboxThreads(leads: Lead[]): InboxThreadRow[] {
   const rows: InboxThreadRow[] = [];

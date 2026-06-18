@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import {
   exchangeGoogleAuthCode,
   fetchGmailProfileEmailAddress,
-  fetchGooglePrimaryEmail,
+  fetchGoogleUserInfo,
 } from "@/lib/gmail/google-api";
 import { GMAIL_OAUTH_SCOPE_STRING } from "@/lib/gmail/scopes";
 import { verifyGmailOAuthState } from "@/lib/gmail/oauth-state";
@@ -63,13 +63,17 @@ export async function GET(request: Request) {
     });
 
     let googleEmail: string | null = null;
+    let displayName: string | null = null;
     try {
       googleEmail = await fetchGmailProfileEmailAddress(tokens.access_token);
     } catch {
       googleEmail = null;
     }
+
+    const userInfo = await fetchGoogleUserInfo(tokens.access_token);
+    displayName = userInfo.name;
     if (!googleEmail) {
-      googleEmail = await fetchGooglePrimaryEmail(tokens.access_token);
+      googleEmail = userInfo.email;
     }
 
     const refreshToken = tokens.refresh_token;
@@ -85,6 +89,7 @@ export async function GET(request: Request) {
 
     const backend = await saveGmailConnection(payload.ownerId, {
       google_email: googleEmail ?? existing.connection?.google_email ?? null,
+      display_name: displayName ?? existing.connection?.display_name ?? null,
       refresh_token: refreshToStore,
       access_token: tokens.access_token,
       token_expires_at: tokenExpiresAt,

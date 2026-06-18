@@ -6,6 +6,7 @@ import { useCallback, useMemo } from "react";
 
 import type { CmaWorkspaceModel } from "@/data/cma-workspace";
 import { formatCmaPrice } from "@/data/cma-workspace";
+import { NexisV1PreviewSurface } from "@/components/nexis/nexis-v1-preview-surface";
 import { writeNexisPreferences } from "@/lib/nexis-preferences";
 import type { NexisPreferences } from "@/lib/nexis-preferences";
 import { leadDetailPath } from "@/lib/nexis/lead-routes";
@@ -63,7 +64,7 @@ export function NexisCmaWorkspace({
     mode === "premium" ? " nexis-cma-card--tint-cool" : mode === "blue" ? " nexis-cma-card--tint-blue" : "";
 
   return (
-    <div className={pageClass}>
+    <NexisV1PreviewSurface className={pageClass}>
       <header className="nexis-cma-hero">
         <div className="nexis-cma-hero-top">
           <div className="nexis-cma-hero-titles">
@@ -197,6 +198,6 @@ export function NexisCmaWorkspace({
           </table>
         </div>
       </section>
-    </div>
+    </NexisV1PreviewSurface>
   );
 }

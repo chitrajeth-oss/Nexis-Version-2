@@ -17,6 +17,11 @@ import {
   notifyNexisPreferencesChanged,
   writeNexisPreferences,
 } from "@/lib/nexis-preferences";
+import {
+  DEFAULT_REPLY_TEMPLATE,
+  readReplyTemplate,
+  writeReplyTemplate,
+} from "@/lib/nexis/reply-template";
 
 function friendlyConnectError(code: string): string {
   if (code.includes("access_denied")) {
@@ -54,15 +59,19 @@ export function NexisSettingsForm() {
   const [gmailGoogleEmail, setGmailGoogleEmail] = useState<string | null>(null);
   const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
   const [developerMode, setDeveloperMode] = useState(false);
-  const [template, setTemplate] = useState(
-    "Hi {{name}},\n\nThanks for reaching out about {{topic}}. I'll pull the latest details and follow up shortly.\n\n— {{agent}}",
-  );
+  const [template, setTemplate] = useState(DEFAULT_REPLY_TEMPLATE);
 
   useEffect(() => {
     setBrandLogo(isClassicBrandLogo() ? "classic" : "wordmark");
     setDeveloperMode(isNexisDeveloperModeFromUrl());
     setLastSyncedAt(readLastGmailSyncedAt());
+    setTemplate(readReplyTemplate());
   }, []);
+
+  const onTemplateChange = (value: string) => {
+    setTemplate(value);
+    writeReplyTemplate(value);
+  };
 
   const loadGmailStatus = useCallback(async () => {
     setGmailStatusLoading(true);
@@ -327,7 +336,7 @@ export function NexisSettingsForm() {
           Used as a starting point for AI drafts (manual copy/send only in V1).
         </p>
         <div className="activity-search" style={{ height: "auto", alignItems: "stretch" }}>
-          <textarea value={template} onChange={(e) => setTemplate(e.target.value)} rows={6} aria-label="Default template" />
+          <textarea value={template} onChange={(e) => onTemplateChange(e.target.value)} rows={6} aria-label="Default template" />
         </div>
       </div>
     </div>
